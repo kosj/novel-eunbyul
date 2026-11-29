@@ -108,6 +108,11 @@ func _update_pause() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _stack.is_empty():
+		# Wheel-up during play opens the backlog ("청소 일지").
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP \
+				and Dialogic.current_timeline != null:
+			get_viewport().set_input_as_handled()
+			open(&"backlog")
 		return
 	var back := event.is_action_pressed(&"ui_cancel")
 	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
