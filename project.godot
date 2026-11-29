@@ -27,6 +27,8 @@ Dialogic="*uid://ds2q0uclmolvu"
 GameState="*res://autoload/game_state.gd"
 Locale="*res://autoload/locale.gd"
 ScreenFX="*res://autoload/screen_fx.gd"
+Settings="*res://autoload/settings.gd"
+Menus="*res://autoload/menus.gd"
 
 [dialogic]
 
@@ -83,7 +85,7 @@ enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://localization/dialogue.ko.translation", "res://localization/dialogue.en.translation", "res://localization/dialogue.ja.translation", "res://localization/ui.ko.translation", "res://localization/ui.en.translation", "res://localization/ui.ja.translation")
+locale/translations=PackedStringArray("res://localization/dialogue.ko.translation", "res://localization/dialogue.en.translation", "res://localization/dialogue.ja.translation", "res://localization/ui.ko.translation", "res://localization/ui.en.translation", "res://localization/ui.ja.translation", "res://localization/ui_menu.ko.translation", "res://localization/ui_menu.en.translation", "res://localization/ui_menu.ja.translation", "res://localization/ui_ledger.ko.translation", "res://localization/ui_ledger.en.translation", "res://localization/ui_ledger.ja.translation")
 
 [rendering]
 
