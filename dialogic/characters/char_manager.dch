@@ -17,7 +17,8 @@
 "portraits": {
 "lazy": {
 "export_overrides": {
-"image": "\"res://assets/characters/manager/manager_lazy.webp\""
+"image": "\"res://assets/characters/manager/manager_lazy.webp\"",
+"blink_image": "\"res://assets/characters/manager/manager_lazy_blink.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -37,6 +38,7 @@
 "harpy_wings": {
 "export_overrides": {
 "image": "\"res://assets/characters/manager/manager_harpy_wings.webp\"",
+"blink_image": "\"res://assets/characters/manager/manager_harpy_wings_blink.webp\"",
 "reaction": "\"flash\""
 },
 "mirror": false,
@@ -47,6 +49,7 @@
 "grin": {
 "export_overrides": {
 "image": "\"res://assets/characters/manager/manager_grin.webp\"",
+"blink_image": "\"res://assets/characters/manager/manager_grin_blink.webp\"",
 "reaction": "\"lean\""
 },
 "mirror": false,
@@ -56,7 +59,8 @@
 },
 "serious": {
 "export_overrides": {
-"image": "\"res://assets/characters/manager/manager_serious.webp\""
+"image": "\"res://assets/characters/manager/manager_serious.webp\"",
+"blink_image": "\"res://assets/characters/manager/manager_serious_blink.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -66,6 +70,7 @@
 "worried": {
 "export_overrides": {
 "image": "\"res://assets/characters/manager/manager_worried.webp\"",
+"blink_image": "\"res://assets/characters/manager/manager_worried_blink.webp\"",
 "reaction": "\"drop\""
 },
 "mirror": false,
@@ -76,6 +81,7 @@
 "surprised": {
 "export_overrides": {
 "image": "\"res://assets/characters/manager/manager_surprised.webp\"",
+"blink_image": "\"res://assets/characters/manager/manager_surprised_blink.webp\"",
 "reaction": "\"hop\""
 },
 "mirror": false,

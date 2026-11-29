@@ -17,7 +17,8 @@
 "portraits": {
 "sweet": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_sweet.webp\""
+"image": "\"res://assets/characters/rabbit/rabbit_sweet.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/rabbit_sweet_blink.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -27,6 +28,7 @@
 "pout": {
 "export_overrides": {
 "image": "\"res://assets/characters/rabbit/rabbit_pout.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/rabbit_pout_blink.webp\"",
 "reaction": "\"drop\""
 },
 "mirror": false,
@@ -36,7 +38,8 @@
 },
 "cold": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_cold.webp\""
+"image": "\"res://assets/characters/rabbit/rabbit_cold.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/rabbit_cold_blink.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -46,6 +49,7 @@
 "yandere": {
 "export_overrides": {
 "image": "\"res://assets/characters/rabbit/rabbit_yandere.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/rabbit_yandere_blink.webp\"",
 "reaction": "\"flash\""
 },
 "mirror": false,
@@ -56,6 +60,7 @@
 "surprised": {
 "export_overrides": {
 "image": "\"res://assets/characters/rabbit/rabbit_surprised.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/rabbit_surprised_blink.webp\"",
 "reaction": "\"hop\""
 },
 "mirror": false,
@@ -65,7 +70,8 @@
 },
 "blush": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_blush.webp\""
+"image": "\"res://assets/characters/rabbit/rabbit_blush.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/rabbit_blush_blink.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -75,6 +81,7 @@
 "teasing": {
 "export_overrides": {
 "image": "\"res://assets/characters/rabbit/rabbit_teasing.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/rabbit_teasing_blink.webp\"",
 "reaction": "\"lean\""
 },
 "mirror": false,
@@ -85,6 +92,7 @@
 "worried": {
 "export_overrides": {
 "image": "\"res://assets/characters/rabbit/rabbit_worried.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/rabbit_worried_blink.webp\"",
 "reaction": "\"drop\""
 },
 "mirror": false,
