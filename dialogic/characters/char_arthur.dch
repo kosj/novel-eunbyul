@@ -13,11 +13,11 @@
 "display_name": "아서",
 "mirror": false,
 "nicknames": [""],
-"offset": Vector2(0, 0),
+"offset": Vector2(0, 100),
 "portraits": {
 "grace": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_base.webp\""
+"image": "\"res://assets/characters/arthur/arthur_grace.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -26,7 +26,7 @@
 },
 "melancholy": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_base.webp\"",
+"image": "\"res://assets/characters/arthur/arthur_melancholy.webp\"",
 "reaction": "\"drop\""
 },
 "mirror": false,
@@ -36,7 +36,7 @@
 },
 "muse": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_base.webp\""
+"image": "\"res://assets/characters/arthur/arthur_muse.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -45,7 +45,7 @@
 },
 "obsessed": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_base.webp\"",
+"image": "\"res://assets/characters/arthur/arthur_obsessed.webp\"",
 "reaction": "\"flash\""
 },
 "mirror": false,
@@ -55,7 +55,7 @@
 },
 "surprised": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_base.webp\"",
+"image": "\"res://assets/characters/arthur/arthur_surprised.webp\"",
 "reaction": "\"hop\""
 },
 "mirror": false,
@@ -65,7 +65,7 @@
 },
 "cold_anger": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_base.webp\"",
+"image": "\"res://assets/characters/arthur/arthur_cold_anger.webp\"",
 "reaction": "\"shake\""
 },
 "mirror": false,
@@ -75,7 +75,7 @@
 },
 "tender": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_base.webp\""
+"image": "\"res://assets/characters/arthur/arthur_tender.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -84,7 +84,7 @@
 },
 "despair": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_base.webp\"",
+"image": "\"res://assets/characters/arthur/arthur_despair.webp\"",
 "reaction": "\"drop\""
 },
 "mirror": false,
@@ -93,5 +93,5 @@
 "scene": "res://scenes/portraits/amour_portrait.tscn"
 }
 },
-"scale": 0.72
+"scale": 1.1
 }

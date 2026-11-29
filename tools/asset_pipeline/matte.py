@@ -20,6 +20,14 @@ def estimate_bg(img: np.ndarray) -> np.ndarray:
     h, w, _ = img.shape
     border = np.concatenate([img[0:4].reshape(-1, 3), img[h - 4:h].reshape(-1, 3),
                              img[:, 0:4].reshape(-1, 3), img[:, w - 4:w].reshape(-1, 3)])
+    # The backdrop is a neutral mid-gray. When the character covers most of the
+    # border (e.g. spread wings), a plain median would pick the character's
+    # colour, so prefer the neutral-gray border pixels when there are enough.
+    sat = border.max(axis=1) - border.min(axis=1)
+    lum = border.mean(axis=1)
+    gray = border[(sat < 12) & (lum > 95) & (lum < 165)]
+    if len(gray) > 200:
+        return np.median(gray, axis=0)
     return np.median(border, axis=0)
 
 

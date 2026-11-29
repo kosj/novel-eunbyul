@@ -25,6 +25,8 @@ boot_splash/bg_color=Color(0.05, 0.04, 0.1, 1)
 
 Dialogic="*uid://ds2q0uclmolvu"
 GameState="*res://autoload/game_state.gd"
+Locale="*res://autoload/locale.gd"
+ScreenFX="*res://autoload/screen_fx.gd"
 
 [dialogic]
 
@@ -47,6 +49,12 @@ variables={
 "encroachment": 0,
 "reality_anchor": 0
 }
+layout/default_style="res://dialogic/styles/amour_style.tres"
+layout/style_list=["res://dialogic/styles/amour_style.tres"]
+layout/style_directory={
+"": "res://dialogic/styles/amour_style.tres",
+"Amour": "res://dialogic/styles/amour_style.tres"
+}
 translation/enabled=true
 translation/original_locale="ko"
 translation/locales=["ko", "en", "ja"]
@@ -59,7 +67,6 @@ text/autopauses={
 "…": 0.25,
 "。": 0.2
 }
-layout/style_directory={}
 
 [display]
 
@@ -76,7 +83,7 @@ enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://localization/dialogue.ko.translation", "res://localization/dialogue.en.translation", "res://localization/dialogue.ja.translation")
+locale/translations=PackedStringArray("res://localization/dialogue.ko.translation", "res://localization/dialogue.en.translation", "res://localization/dialogue.ja.translation", "res://localization/ui.ko.translation", "res://localization/ui.en.translation", "res://localization/ui.ja.translation")
 
 [rendering]
 

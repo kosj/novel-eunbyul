@@ -137,6 +137,10 @@ func play_reaction(kind: String) -> void:
 			_move_tween.tween_property(_rig, "position:x", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
 			_move_tween.parallel().tween_property(_rig, "rotation", 0.0, 0.5)
 		"flash":
+			var fx := get_node_or_null(^"/root/ScreenFX")
+			if fx:
+				fx.glitch(0.7, 0.55)
+				fx.flash(Color(0.75, 0.05, 0.15), 0.3, 0.45)
 			_move_tween.tween_property(_rig, "modulate", Color(1.6, 0.55, 0.6), 0.05)
 			_move_tween.tween_property(_rig, "modulate", Color.WHITE if state_highlighted else DIM_COLOR, 0.45)
 			_move_tween.parallel().tween_property(_rig, "scale", Vector2.ONE * 1.02, 0.05)

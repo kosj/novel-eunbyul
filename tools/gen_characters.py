@@ -11,7 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PORTRAIT_SCENE = "res://scenes/portraits/amour_portrait.tscn"
-SCALE = 0.72  # 1536 px tall source → ~1106 px on a 1080p screen
+SCALE = 1.1   # portrait height relative to the 1080 px container (FIT_SCALE_HEIGHT)
+OFFSET_Y = 100  # push the hips below the bottom edge so the face sits higher
 
 # id, folder, display name (ko source), name colour, default, {expression: reaction}
 CHARACTERS = [
@@ -83,7 +84,7 @@ def build(cid, folder, name, col, default, exprs) -> str:
 "display_name": {gd_str(name)},
 "mirror": false,
 "nicknames": [""],
-"offset": Vector2(0, 0),
+"offset": Vector2(0, {OFFSET_Y}),
 "portraits": {{
 {portraits}
 }},

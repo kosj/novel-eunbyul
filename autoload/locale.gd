@@ -1,0 +1,87 @@
+extends Node
+## Language switching + per-language font chains (autoload: Locale).
+##
+## Korean, Japanese and Latin glyphs each come from their own serif, and the
+## primary font changes with the language so Han characters use the right
+## regional forms (Nanum Myeongjo for ko, Shippori Mincho for ja).
+
+signal locale_changed(code: String)
+
+const SUPPORTED := ["ko", "en", "ja"]
+
+const NANUM := "res://assets/fonts/NanumMyeongjo-Regular.ttf"
+const NANUM_XB := "res://assets/fonts/NanumMyeongjo-ExtraBold.ttf"
+const SHIPPORI := "res://assets/fonts/ShipporiMincho-Regular.ttf"
+const SHIPPORI_B := "res://assets/fonts/ShipporiMincho-Bold.ttf"
+const CORMORANT := "res://assets/fonts/CormorantGaramond-Variable.ttf"
+
+const BODY_CHAIN := {
+	"ko": [NANUM, SHIPPORI, CORMORANT],
+	"ja": [SHIPPORI, NANUM, CORMORANT],
+	"en": [CORMORANT, NANUM, SHIPPORI],
+}
+const TITLE_CHAIN := {
+	"ko": [NANUM_XB, SHIPPORI_B, CORMORANT],
+	"ja": [SHIPPORI_B, NANUM_XB, CORMORANT],
+	"en": [CORMORANT, NANUM_XB, SHIPPORI_B],
+}
+## Body text size per language (Cormorant runs small, so English is larger).
+const BODY_SIZE := {"ko": 37, "ja": 36, "en": 42}
+
+var code := "ko"
+var body_font: Font
+var title_font: Font
+## Latin display face for numerals and ornaments (clock, card corners).
+var display_font: Font
+
+
+func _ready() -> void:
+	display_font = _make([CORMORANT, NANUM], 600)
+	set_locale(TranslationServer.get_locale().substr(0, 2))
+
+
+func set_locale(new_code: String) -> void:
+	if not new_code in SUPPORTED:
+		new_code = "en"
+	code = new_code
+	TranslationServer.set_locale(code)
+	body_font = _make(BODY_CHAIN[code], 500)
+	title_font = _make(TITLE_CHAIN[code], 700)
+	var theme := Theme.new()
+	theme.default_font = body_font
+	theme.default_font_size = BODY_SIZE[code]
+	get_tree().root.theme = theme
+	locale_changed.emit(code)
+
+
+func body_size() -> int:
+	return BODY_SIZE[code]
+
+
+## Korean wraps between any two syllables by default (UAX #14). For short UI
+## text (choices, names) keep each word on one line, like CSS `word-break: keep-all`.
+func keep_words(text: String) -> String:
+	if code != "ko":
+		return text
+	var out := PackedStringArray()
+	for word in text.split(" "):
+		var joined := ""
+		for i in word.length():
+			joined += word[i]
+			if i < word.length() - 1:
+				joined += "\u2060"
+		out.append(joined)
+	return " ".join(out)
+
+
+func _make(paths: Array, weight: int) -> FontVariation:
+	var fv := FontVariation.new()
+	fv.base_font = load(paths[0])
+	var fallbacks: Array[Font] = []
+	for p in paths.slice(1):
+		fallbacks.append(load(p))
+	fv.fallbacks = fallbacks
+	if String(paths[0]).contains("Cormorant"):
+		var ts := TextServerManager.get_primary_interface()
+		fv.variation_opentype = {ts.name_to_tag("wght"): weight}
+	return fv
