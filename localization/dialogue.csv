@@ -1,0 +1,22 @@
+keys,ko,en,ja
+Character/rabbit/name,시계토끼,White Rabbit,時計ウサギ
+Character/jester/name,광대,Jester,道化師
+Character/knight/name,이름 없는 기사,Nameless Knight,名もなき騎士
+Character/arthur/name,아서,Arthur,アーサー
+Character/manager/name,사장님,Boss,オーナー
+Text/pro001/text,"어이쿠, 오늘도 시간 약속 하나는 칼같네, 우리 성실한 알바생.","Well now, punctual to the minute again, my diligent little part-timer.",おっと、今日も時間ぴったりだねえ。うちの真面目なバイトちゃん。
+Text/pro002/text,"첫 출근 축하해. 규칙은 딱 하나야. 잘 들어, 꼬맹이.","Congrats on your first shift. There's only one rule, so listen up, kiddo.",初出勤おめでとう。ルールはたったひとつ。よく聞きな、チビ。
+Text/pro003/text,"새벽 6시 종이 울리기 전에, 무슨 일이 있어도 이 로비로 돌아와.","Before the six o'clock bell rings, you come back to this lobby. No matter what.",朝六時の鐘が鳴る前に、何があってもこのロビーに戻ってくること。
+Choice/pro004/text,사장님도 안 주무시고 기다리셨어요?,"You stayed up waiting for me, Boss?",オーナーも寝ないで待っててくれたんですか？
+Text/pro005/text,"내 둥지에 새로 들어온 식구가 첫 출근인데, 당연히 지켜봐야지.","The newest member of my nest is starting tonight. Of course I'm keeping watch.",うちの巣に来た新しい家族の初出勤だ。見守るのは当然だろ。
+Choice/pro006/text,시급만 제때 주시면 됩니다.,Just pay my wages on time.,時給さえ期日通りにいただければ結構です。
+Text/pro007/text,"하하, 야무진 건 마음에 드네.","Ha! I like a kid with her head screwed on straight.",はは、しっかりしてるとこ、気に入ったよ。
+Text/pro008/text,"자, 마스터키랑 카트 챙겨. 곧 12시 종이 울릴 거야.","Now grab the master key and your cart. The midnight bell's about to ring.",さ、マスターキーとカートを持ってきな。もうすぐ十二時の鐘が鳴る。
+Text/pro009/text,"댕——. 낡은 괘종시계가 자정을 알리자, 로비의 공기가 뒤집히듯 일렁였다.","Dong—. As the old grandfather clock tolled midnight, the air in the lobby rippled as if turned inside out.",ゴーン——。古い柱時計が真夜中を告げると、ロビーの空気が裏返るように揺らいだ。
+Text/pro010/text,"어머, 새로 오신 청소부님이시군요. 반가워요, 스위티.","Oh my, you must be our new night cleaner. A pleasure to meet you, sweetie.",おや、新しい清掃員さんですね。お会いできて嬉しいですよ、スウィーティ。
+Text/pro011/text,"이 호텔의 밤은 아주 길답니다. 길을 잃지 않게… 제가 꼭 붙어 있을게요.","Nights in this hotel are very long, you know. So you won't get lost… I'll stay right by your side.",このホテルの夜はとても長いんです。迷子にならないように……僕がずっとそばにいてあげますね。
+Choice/pro012/text,"괜찮아요, 혼자서도 할 수 있어요.","I'm fine. I can manage on my own.",大丈夫です、一人でもできますから。
+Text/pro013/text,"그렇게 차갑게 말하면 서운한데요, 허니.","Saying it so coldly hurts my feelings, honey.",そんなに冷たく言われると寂しいですよ、ハニー。
+Choice/pro014/text,"…그럼, 길 안내 부탁드려요.","…Then, would you show me the way?",……じゃあ、案内をお願いします。
+Text/pro015/text,"기꺼이요, 마이 스윗 컵케이크. 시간은… 넉넉하니까요.","Gladly, my sweet cupcake. After all, we have… plenty of time.",喜んで、マイ・スウィート・カップケーキ。時間なら……たっぷりありますから。
+Text/pro016/text,"…6시 같은 건, 오지 않을지도 모르지만요.","…Though six o'clock may never come at all.",……六時なんて、来ないかもしれませんけどね。

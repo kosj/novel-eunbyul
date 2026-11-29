@@ -1,0 +1,85 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Hotel Amour's Midnight Wonderland"
+config/name_localized={
+"en": "Hotel Amour's Midnight Wonderland",
+"ja": "深夜ホテル・アムールのワンダーランド",
+"ko": "심야 호텔 아무르의 원더랜드"
+}
+config/description="A gothic otome visual novel. Clean the hotel between midnight and six — and be back in the lobby before the bell."
+run/main_scene="res://scenes/boot/boot.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.05, 0.04, 0.1, 1)
+
+[autoload]
+
+Dialogic="*uid://ds2q0uclmolvu"
+GameState="*res://autoload/game_state.gd"
+
+[dialogic]
+
+directories/dch_directory={
+"char_arthur": "res://dialogic/characters/char_arthur.dch",
+"char_jester": "res://dialogic/characters/char_jester.dch",
+"char_knight": "res://dialogic/characters/char_knight.dch",
+"char_manager": "res://dialogic/characters/char_manager.dch",
+"char_rabbit": "res://dialogic/characters/char_rabbit.dch"
+}
+directories/dtl_directory={
+"prologue": "res://dialogic/timelines/prologue.dtl"
+}
+variables={
+"affection_arthur": 0,
+"affection_jester": 0,
+"affection_knight": 0,
+"affection_rabbit": 0,
+"current_minute": 0,
+"encroachment": 0,
+"reality_anchor": 0
+}
+translation/enabled=true
+translation/original_locale="ko"
+translation/locales=["ko", "en", "ja"]
+translation/id_counter=4096
+text/letter_speed=0.025
+text/autopauses={
+"!": 0.2,
+".": 0.2,
+"?": 0.2,
+"…": 0.25,
+"。": 0.2
+}
+layout/style_directory={}
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://localization/dialogue.ko.translation", "res://localization/dialogue.en.translation", "res://localization/dialogue.ja.translation")
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
