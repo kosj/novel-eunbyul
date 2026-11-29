@@ -17,9 +17,11 @@
 "portraits": {
 "sweet": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_sweet.webp\"",
-"blink_image": "\"res://assets/characters/rabbit/rabbit_sweet_blink.webp\"",
-"talk_image": "\"res://assets/characters/rabbit/rabbit_sweet_talk.webp\""
+"image": "\"res://assets/characters/rabbit/packed/rabbit_sweet.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/packed/rabbit_sweet_blink.webp\"",
+"talk_image": "\"res://assets/characters/rabbit/packed/rabbit_sweet_talk.webp\"",
+"blink_pos": "Vector2(437, 135)",
+"talk_pos": "Vector2(517, 246)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -28,10 +30,14 @@
 },
 "pout": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_pout.webp\"",
-"blink_image": "\"res://assets/characters/rabbit/rabbit_pout_blink.webp\"",
-"talk_image": "\"res://assets/characters/rabbit/rabbit_pout_talk.webp\"",
-"reaction": "\"drop\""
+"image": "\"res://assets/characters/rabbit/packed/rabbit_sweet.webp\"",
+"patch_image": "\"res://assets/characters/rabbit/packed/rabbit_pout_patch.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/packed/rabbit_pout_blink.webp\"",
+"talk_image": "\"res://assets/characters/rabbit/packed/rabbit_pout_talk.webp\"",
+"reaction": "\"drop\"",
+"patch_pos": "Vector2(432, 131)",
+"blink_pos": "Vector2(437, 148)",
+"talk_pos": "Vector2(514, 244)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -40,9 +46,13 @@
 },
 "cold": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_cold.webp\"",
-"blink_image": "\"res://assets/characters/rabbit/rabbit_cold_blink.webp\"",
-"talk_image": "\"res://assets/characters/rabbit/rabbit_cold_talk.webp\""
+"image": "\"res://assets/characters/rabbit/packed/rabbit_sweet.webp\"",
+"patch_image": "\"res://assets/characters/rabbit/packed/rabbit_cold_patch.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/packed/rabbit_cold_blink.webp\"",
+"talk_image": "\"res://assets/characters/rabbit/packed/rabbit_cold_talk.webp\"",
+"patch_pos": "Vector2(432, 38)",
+"blink_pos": "Vector2(439, 143)",
+"talk_pos": "Vector2(509, 237)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -51,10 +61,12 @@
 },
 "yandere": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_yandere.webp\"",
-"blink_image": "\"res://assets/characters/rabbit/rabbit_yandere_blink.webp\"",
-"talk_image": "\"res://assets/characters/rabbit/rabbit_yandere_talk.webp\"",
-"reaction": "\"flash\""
+"image": "\"res://assets/characters/rabbit/packed/rabbit_yandere.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/packed/rabbit_yandere_blink.webp\"",
+"talk_image": "\"res://assets/characters/rabbit/packed/rabbit_yandere_talk.webp\"",
+"reaction": "\"flash\"",
+"blink_pos": "Vector2(433, 129)",
+"talk_pos": "Vector2(505, 226)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -63,9 +75,12 @@
 },
 "surprised": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_surprised.webp\"",
-"blink_image": "\"res://assets/characters/rabbit/rabbit_surprised_blink.webp\"",
-"reaction": "\"hop\""
+"image": "\"res://assets/characters/rabbit/packed/rabbit_sweet.webp\"",
+"patch_image": "\"res://assets/characters/rabbit/packed/rabbit_surprised_patch.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/packed/rabbit_surprised_blink.webp\"",
+"reaction": "\"hop\"",
+"patch_pos": "Vector2(430, 114)",
+"blink_pos": "Vector2(437, 135)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -74,9 +89,11 @@
 },
 "blush": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_blush.webp\"",
-"blink_image": "\"res://assets/characters/rabbit/rabbit_blush_blink.webp\"",
-"talk_image": "\"res://assets/characters/rabbit/rabbit_blush_talk.webp\""
+"image": "\"res://assets/characters/rabbit/packed/rabbit_blush.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/packed/rabbit_blush_blink.webp\"",
+"talk_image": "\"res://assets/characters/rabbit/packed/rabbit_blush_talk.webp\"",
+"blink_pos": "Vector2(438, 160)",
+"talk_pos": "Vector2(513, 253)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -85,10 +102,12 @@
 },
 "teasing": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_teasing.webp\"",
-"blink_image": "\"res://assets/characters/rabbit/rabbit_teasing_blink.webp\"",
-"talk_image": "\"res://assets/characters/rabbit/rabbit_teasing_talk.webp\"",
-"reaction": "\"lean\""
+"image": "\"res://assets/characters/rabbit/packed/rabbit_teasing.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/packed/rabbit_teasing_blink.webp\"",
+"talk_image": "\"res://assets/characters/rabbit/packed/rabbit_teasing_talk.webp\"",
+"reaction": "\"lean\"",
+"blink_pos": "Vector2(449, 143)",
+"talk_pos": "Vector2(563, 236)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -97,10 +116,14 @@
 },
 "worried": {
 "export_overrides": {
-"image": "\"res://assets/characters/rabbit/rabbit_worried.webp\"",
-"blink_image": "\"res://assets/characters/rabbit/rabbit_worried_blink.webp\"",
-"talk_image": "\"res://assets/characters/rabbit/rabbit_worried_talk.webp\"",
-"reaction": "\"drop\""
+"image": "\"res://assets/characters/rabbit/packed/rabbit_sweet.webp\"",
+"patch_image": "\"res://assets/characters/rabbit/packed/rabbit_worried_patch.webp\"",
+"blink_image": "\"res://assets/characters/rabbit/packed/rabbit_worried_blink.webp\"",
+"talk_image": "\"res://assets/characters/rabbit/packed/rabbit_worried_talk.webp\"",
+"reaction": "\"drop\"",
+"patch_pos": "Vector2(433, 123)",
+"blink_pos": "Vector2(440, 148)",
+"talk_pos": "Vector2(517, 246)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),

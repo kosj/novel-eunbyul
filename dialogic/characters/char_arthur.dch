@@ -17,9 +17,11 @@
 "portraits": {
 "grace": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_grace.webp\"",
-"blink_image": "\"res://assets/characters/arthur/arthur_grace_blink.webp\"",
-"talk_image": "\"res://assets/characters/arthur/arthur_grace_talk.webp\""
+"image": "\"res://assets/characters/arthur/packed/arthur_grace.webp\"",
+"blink_image": "\"res://assets/characters/arthur/packed/arthur_grace_blink.webp\"",
+"talk_image": "\"res://assets/characters/arthur/packed/arthur_grace_talk.webp\"",
+"blink_pos": "Vector2(427, 202)",
+"talk_pos": "Vector2(495, 297)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -28,10 +30,12 @@
 },
 "melancholy": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_melancholy.webp\"",
-"blink_image": "\"res://assets/characters/arthur/arthur_melancholy_blink.webp\"",
-"talk_image": "\"res://assets/characters/arthur/arthur_melancholy_talk.webp\"",
-"reaction": "\"drop\""
+"image": "\"res://assets/characters/arthur/packed/arthur_melancholy.webp\"",
+"blink_image": "\"res://assets/characters/arthur/packed/arthur_melancholy_blink.webp\"",
+"talk_image": "\"res://assets/characters/arthur/packed/arthur_melancholy_talk.webp\"",
+"reaction": "\"drop\"",
+"blink_pos": "Vector2(428, 246)",
+"talk_pos": "Vector2(496, 326)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -40,9 +44,13 @@
 },
 "muse": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_muse.webp\"",
-"blink_image": "\"res://assets/characters/arthur/arthur_muse_blink.webp\"",
-"talk_image": "\"res://assets/characters/arthur/arthur_muse_talk.webp\""
+"image": "\"res://assets/characters/arthur/packed/arthur_grace.webp\"",
+"patch_image": "\"res://assets/characters/arthur/packed/arthur_muse_patch.webp\"",
+"blink_image": "\"res://assets/characters/arthur/packed/arthur_muse_blink.webp\"",
+"talk_image": "\"res://assets/characters/arthur/packed/arthur_muse_talk.webp\"",
+"patch_pos": "Vector2(422, 191)",
+"blink_pos": "Vector2(431, 202)",
+"talk_pos": "Vector2(495, 297)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -51,10 +59,14 @@
 },
 "obsessed": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_obsessed.webp\"",
-"blink_image": "\"res://assets/characters/arthur/arthur_obsessed_blink.webp\"",
-"talk_image": "\"res://assets/characters/arthur/arthur_obsessed_talk.webp\"",
-"reaction": "\"flash\""
+"image": "\"res://assets/characters/arthur/packed/arthur_grace.webp\"",
+"patch_image": "\"res://assets/characters/arthur/packed/arthur_obsessed_patch.webp\"",
+"blink_image": "\"res://assets/characters/arthur/packed/arthur_obsessed_blink.webp\"",
+"talk_image": "\"res://assets/characters/arthur/packed/arthur_obsessed_talk.webp\"",
+"reaction": "\"flash\"",
+"patch_pos": "Vector2(155, 46)",
+"blink_pos": "Vector2(432, 207)",
+"talk_pos": "Vector2(491, 300)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -63,10 +75,12 @@
 },
 "surprised": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_surprised.webp\"",
-"blink_image": "\"res://assets/characters/arthur/arthur_surprised_blink.webp\"",
-"talk_image": "\"res://assets/characters/arthur/arthur_surprised_talk.webp\"",
-"reaction": "\"hop\""
+"image": "\"res://assets/characters/arthur/packed/arthur_surprised.webp\"",
+"blink_image": "\"res://assets/characters/arthur/packed/arthur_surprised_blink.webp\"",
+"talk_image": "\"res://assets/characters/arthur/packed/arthur_surprised_talk.webp\"",
+"reaction": "\"hop\"",
+"blink_pos": "Vector2(425, 187)",
+"talk_pos": "Vector2(496, 293)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -75,10 +89,14 @@
 },
 "cold_anger": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_cold_anger.webp\"",
-"blink_image": "\"res://assets/characters/arthur/arthur_cold_anger_blink.webp\"",
-"talk_image": "\"res://assets/characters/arthur/arthur_cold_anger_talk.webp\"",
-"reaction": "\"shake\""
+"image": "\"res://assets/characters/arthur/packed/arthur_grace.webp\"",
+"patch_image": "\"res://assets/characters/arthur/packed/arthur_cold_anger_patch.webp\"",
+"blink_image": "\"res://assets/characters/arthur/packed/arthur_cold_anger_blink.webp\"",
+"talk_image": "\"res://assets/characters/arthur/packed/arthur_cold_anger_talk.webp\"",
+"reaction": "\"shake\"",
+"patch_pos": "Vector2(404, 191)",
+"blink_pos": "Vector2(427, 202)",
+"talk_pos": "Vector2(494, 301)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -87,9 +105,11 @@
 },
 "tender": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_tender.webp\"",
-"blink_image": "\"res://assets/characters/arthur/arthur_tender_blink.webp\"",
-"talk_image": "\"res://assets/characters/arthur/arthur_tender_talk.webp\""
+"image": "\"res://assets/characters/arthur/packed/arthur_tender.webp\"",
+"blink_image": "\"res://assets/characters/arthur/packed/arthur_tender_blink.webp\"",
+"talk_image": "\"res://assets/characters/arthur/packed/arthur_tender_talk.webp\"",
+"blink_pos": "Vector2(429, 189)",
+"talk_pos": "Vector2(510, 290)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -98,10 +118,14 @@
 },
 "despair": {
 "export_overrides": {
-"image": "\"res://assets/characters/arthur/arthur_despair.webp\"",
-"blink_image": "\"res://assets/characters/arthur/arthur_despair_blink.webp\"",
-"talk_image": "\"res://assets/characters/arthur/arthur_despair_talk.webp\"",
-"reaction": "\"drop\""
+"image": "\"res://assets/characters/arthur/packed/arthur_grace.webp\"",
+"patch_image": "\"res://assets/characters/arthur/packed/arthur_despair_patch.webp\"",
+"blink_image": "\"res://assets/characters/arthur/packed/arthur_despair_blink.webp\"",
+"talk_image": "\"res://assets/characters/arthur/packed/arthur_despair_talk.webp\"",
+"reaction": "\"drop\"",
+"patch_pos": "Vector2(101, 163)",
+"blink_pos": "Vector2(427, 191)",
+"talk_pos": "Vector2(490, 295)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),

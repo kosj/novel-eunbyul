@@ -7,6 +7,7 @@ can already reference every expression tag.
 
 usage: python3 tools/gen_characters.py   (run from the project root)
 """
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,24 +52,47 @@ def image_for(folder: str, expr: str, suffix: str = "") -> str:
     return "" if suffix else f"res://assets/characters/{folder}/{folder}_base.webp"
 
 
-def portrait_block(folder: str, expr: str, reaction: str) -> str:
-    overrides = {"image": image_for(folder, expr)}
-    blink = image_for(folder, expr, "_blink")
-    talk = image_for(folder, expr, "_talk")
-    if blink:
-        overrides["blink_image"] = blink
-    if talk:
-        overrides["talk_image"] = talk
+LAYOUT_FILE = ROOT / "assets/characters/layout.json"
+LAYOUT = json.loads(LAYOUT_FILE.read_text()) if LAYOUT_FILE.exists() else {}
+
+
+def vec(p) -> str:
+    return f"Vector2({p[0]}, {p[1]})"
+
+
+def portrait_block(folder: str, expr: str, reaction: str, cid: str = "") -> str:
+    packed = LAYOUT.get(cid, {}).get("expressions", {}).get(expr)
+    raw = {}  # values written verbatim (non-string exports)
+    if packed:
+        # sprite-dicing layout from tools/asset_pipeline/expression_patches.py
+        overrides = {"image": packed["image"]}
+        if "patch" in packed:
+            overrides["patch_image"] = packed["patch"]
+            raw["patch_pos"] = vec(packed["patch_pos"])
+        for layer in ("blink", "talk"):
+            if layer in packed:
+                overrides[layer + "_image"] = packed[layer]
+                raw[layer + "_pos"] = vec(packed[layer + "_pos"])
+    else:
+        overrides = {"image": image_for(folder, expr)}
+        blink = image_for(folder, expr, "_blink")
+        talk = image_for(folder, expr, "_talk")
+        if blink:
+            overrides["blink_image"] = blink
+        if talk:
+            overrides["talk_image"] = talk
     if reaction:
         overrides["reaction"] = reaction
-    ov = ",\n".join(f'{gd_str(k)}: {gd_str(gd_str(v))}' for k, v in overrides.items())
+    items = [f'{gd_str(k)}: {gd_str(gd_str(v))}' for k, v in overrides.items()]
+    items += [f'{gd_str(k)}: {gd_str(v)}' for k, v in raw.items()]
+    ov = ",\n".join(items)
     return (f'{gd_str(expr)}: {{\n"export_overrides": {{\n{ov}\n}},\n'
             f'"mirror": false,\n"offset": Vector2(0, 0),\n"scale": 1,\n'
             f'"scene": {gd_str(PORTRAIT_SCENE)}\n}}')
 
 
 def build(cid, folder, name, col, default, exprs) -> str:
-    portraits = ",\n".join(portrait_block(folder, e, r) for e, r in exprs.items())
+    portraits = ",\n".join(portrait_block(folder, e, r, cid) for e, r in exprs.items())
     return f"""{{
 "@path": "res://addons/dialogic/Resources/character.gd",
 "@subpath": NodePath(""),

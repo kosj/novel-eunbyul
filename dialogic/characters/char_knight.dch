@@ -17,7 +17,7 @@
 "portraits": {
 "idle": {
 "export_overrides": {
-"image": "\"res://assets/characters/knight/knight_idle.webp\""
+"image": "\"res://assets/characters/knight/packed/knight_idle.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -26,9 +26,10 @@
 },
 "guard": {
 "export_overrides": {
-"image": "\"res://assets/characters/knight/knight_guard.webp\"",
-"blink_image": "\"res://assets/characters/knight/knight_guard_blink.webp\"",
-"reaction": "\"lean\""
+"image": "\"res://assets/characters/knight/packed/knight_guard.webp\"",
+"blink_image": "\"res://assets/characters/knight/packed/knight_guard_blink.webp\"",
+"reaction": "\"lean\"",
+"blink_pos": "Vector2(469, 170)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -37,8 +38,9 @@
 },
 "blush_turn": {
 "export_overrides": {
-"image": "\"res://assets/characters/knight/knight_blush_turn.webp\"",
-"blink_image": "\"res://assets/characters/knight/knight_blush_turn_blink.webp\""
+"image": "\"res://assets/characters/knight/packed/knight_blush_turn.webp\"",
+"blink_image": "\"res://assets/characters/knight/packed/knight_blush_turn_blink.webp\"",
+"blink_pos": "Vector2(682, 197)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -47,9 +49,10 @@
 },
 "kneel": {
 "export_overrides": {
-"image": "\"res://assets/characters/knight/knight_kneel.webp\"",
-"blink_image": "\"res://assets/characters/knight/knight_kneel_blink.webp\"",
-"reaction": "\"drop\""
+"image": "\"res://assets/characters/knight/packed/knight_kneel.webp\"",
+"blink_image": "\"res://assets/characters/knight/packed/knight_kneel_blink.webp\"",
+"reaction": "\"drop\"",
+"blink_pos": "Vector2(571, 511)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -58,9 +61,10 @@
 },
 "alert": {
 "export_overrides": {
-"image": "\"res://assets/characters/knight/knight_alert.webp\"",
-"blink_image": "\"res://assets/characters/knight/knight_alert_blink.webp\"",
-"reaction": "\"hop\""
+"image": "\"res://assets/characters/knight/packed/knight_alert.webp\"",
+"blink_image": "\"res://assets/characters/knight/packed/knight_alert_blink.webp\"",
+"reaction": "\"hop\"",
+"blink_pos": "Vector2(476, 152)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -69,8 +73,9 @@
 },
 "tilt": {
 "export_overrides": {
-"image": "\"res://assets/characters/knight/knight_tilt.webp\"",
-"blink_image": "\"res://assets/characters/knight/knight_tilt_blink.webp\""
+"image": "\"res://assets/characters/knight/packed/knight_tilt.webp\"",
+"blink_image": "\"res://assets/characters/knight/packed/knight_tilt_blink.webp\"",
+"blink_pos": "Vector2(487, 141)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -79,9 +84,10 @@
 },
 "downcast": {
 "export_overrides": {
-"image": "\"res://assets/characters/knight/knight_downcast.webp\"",
-"blink_image": "\"res://assets/characters/knight/knight_downcast_blink.webp\"",
-"reaction": "\"drop\""
+"image": "\"res://assets/characters/knight/packed/knight_downcast.webp\"",
+"blink_image": "\"res://assets/characters/knight/packed/knight_downcast_blink.webp\"",
+"reaction": "\"drop\"",
+"blink_pos": "Vector2(636, 328)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -90,7 +96,7 @@
 },
 "resolve": {
 "export_overrides": {
-"image": "\"res://assets/characters/knight/knight_resolve.webp\""
+"image": "\"res://assets/characters/knight/packed/knight_resolve.webp\""
 },
 "mirror": false,
 "offset": Vector2(0, 0),

@@ -17,9 +17,11 @@
 "portraits": {
 "lazy": {
 "export_overrides": {
-"image": "\"res://assets/characters/manager/manager_lazy.webp\"",
-"blink_image": "\"res://assets/characters/manager/manager_lazy_blink.webp\"",
-"talk_image": "\"res://assets/characters/manager/manager_lazy_talk.webp\""
+"image": "\"res://assets/characters/manager/packed/manager_lazy.webp\"",
+"blink_image": "\"res://assets/characters/manager/packed/manager_lazy_blink.webp\"",
+"talk_image": "\"res://assets/characters/manager/packed/manager_lazy_talk.webp\"",
+"blink_pos": "Vector2(421, 122)",
+"talk_pos": "Vector2(490, 225)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -28,9 +30,10 @@
 },
 "sigh": {
 "export_overrides": {
-"image": "\"res://assets/characters/manager/manager_sigh.webp\"",
-"talk_image": "\"res://assets/characters/manager/manager_sigh_talk.webp\"",
-"reaction": "\"drop\""
+"image": "\"res://assets/characters/manager/packed/manager_sigh.webp\"",
+"talk_image": "\"res://assets/characters/manager/packed/manager_sigh_talk.webp\"",
+"reaction": "\"drop\"",
+"talk_pos": "Vector2(498, 213)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -39,10 +42,12 @@
 },
 "harpy_wings": {
 "export_overrides": {
-"image": "\"res://assets/characters/manager/manager_harpy_wings.webp\"",
-"blink_image": "\"res://assets/characters/manager/manager_harpy_wings_blink.webp\"",
-"talk_image": "\"res://assets/characters/manager/manager_harpy_wings_talk.webp\"",
-"reaction": "\"flash\""
+"image": "\"res://assets/characters/manager/packed/manager_harpy_wings.webp\"",
+"blink_image": "\"res://assets/characters/manager/packed/manager_harpy_wings_blink.webp\"",
+"talk_image": "\"res://assets/characters/manager/packed/manager_harpy_wings_talk.webp\"",
+"reaction": "\"flash\"",
+"blink_pos": "Vector2(421, 122)",
+"talk_pos": "Vector2(490, 225)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -51,10 +56,12 @@
 },
 "grin": {
 "export_overrides": {
-"image": "\"res://assets/characters/manager/manager_grin.webp\"",
-"blink_image": "\"res://assets/characters/manager/manager_grin_blink.webp\"",
-"talk_image": "\"res://assets/characters/manager/manager_grin_talk.webp\"",
-"reaction": "\"lean\""
+"image": "\"res://assets/characters/manager/packed/manager_grin.webp\"",
+"blink_image": "\"res://assets/characters/manager/packed/manager_grin_blink.webp\"",
+"talk_image": "\"res://assets/characters/manager/packed/manager_grin_talk.webp\"",
+"reaction": "\"lean\"",
+"blink_pos": "Vector2(421, 122)",
+"talk_pos": "Vector2(489, 220)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -63,9 +70,13 @@
 },
 "serious": {
 "export_overrides": {
-"image": "\"res://assets/characters/manager/manager_serious.webp\"",
-"blink_image": "\"res://assets/characters/manager/manager_serious_blink.webp\"",
-"talk_image": "\"res://assets/characters/manager/manager_serious_talk.webp\""
+"image": "\"res://assets/characters/manager/packed/manager_lazy.webp\"",
+"patch_image": "\"res://assets/characters/manager/packed/manager_serious_patch.webp\"",
+"blink_image": "\"res://assets/characters/manager/packed/manager_serious_blink.webp\"",
+"talk_image": "\"res://assets/characters/manager/packed/manager_serious_talk.webp\"",
+"patch_pos": "Vector2(419, 79)",
+"blink_pos": "Vector2(422, 124)",
+"talk_pos": "Vector2(495, 231)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -74,10 +85,12 @@
 },
 "worried": {
 "export_overrides": {
-"image": "\"res://assets/characters/manager/manager_worried.webp\"",
-"blink_image": "\"res://assets/characters/manager/manager_worried_blink.webp\"",
-"talk_image": "\"res://assets/characters/manager/manager_worried_talk.webp\"",
-"reaction": "\"drop\""
+"image": "\"res://assets/characters/manager/packed/manager_worried.webp\"",
+"blink_image": "\"res://assets/characters/manager/packed/manager_worried_blink.webp\"",
+"talk_image": "\"res://assets/characters/manager/packed/manager_worried_talk.webp\"",
+"reaction": "\"drop\"",
+"blink_pos": "Vector2(424, 144)",
+"talk_pos": "Vector2(483, 241)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),
@@ -86,10 +99,12 @@
 },
 "surprised": {
 "export_overrides": {
-"image": "\"res://assets/characters/manager/manager_surprised.webp\"",
-"blink_image": "\"res://assets/characters/manager/manager_surprised_blink.webp\"",
-"talk_image": "\"res://assets/characters/manager/manager_surprised_talk.webp\"",
-"reaction": "\"hop\""
+"image": "\"res://assets/characters/manager/packed/manager_surprised.webp\"",
+"blink_image": "\"res://assets/characters/manager/packed/manager_surprised_blink.webp\"",
+"talk_image": "\"res://assets/characters/manager/packed/manager_surprised_talk.webp\"",
+"reaction": "\"hop\"",
+"blink_pos": "Vector2(417, 103)",
+"talk_pos": "Vector2(496, 217)"
 },
 "mirror": false,
 "offset": Vector2(0, 0),

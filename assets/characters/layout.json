@@ -1,0 +1,554 @@
+{
+ "char_rabbit": {
+  "canvas": [
+   1152,
+   1536
+  ],
+  "expressions": {
+   "sweet": {
+    "image": "res://assets/characters/rabbit/packed/rabbit_sweet.webp",
+    "blink": "res://assets/characters/rabbit/packed/rabbit_sweet_blink.webp",
+    "blink_pos": [
+     437,
+     135
+    ],
+    "talk": "res://assets/characters/rabbit/packed/rabbit_sweet_talk.webp",
+    "talk_pos": [
+     517,
+     246
+    ]
+   },
+   "pout": {
+    "image": "res://assets/characters/rabbit/packed/rabbit_sweet.webp",
+    "patch": "res://assets/characters/rabbit/packed/rabbit_pout_patch.webp",
+    "patch_pos": [
+     432,
+     131
+    ],
+    "blink": "res://assets/characters/rabbit/packed/rabbit_pout_blink.webp",
+    "blink_pos": [
+     437,
+     148
+    ],
+    "talk": "res://assets/characters/rabbit/packed/rabbit_pout_talk.webp",
+    "talk_pos": [
+     514,
+     244
+    ]
+   },
+   "cold": {
+    "image": "res://assets/characters/rabbit/packed/rabbit_sweet.webp",
+    "patch": "res://assets/characters/rabbit/packed/rabbit_cold_patch.webp",
+    "patch_pos": [
+     432,
+     38
+    ],
+    "blink": "res://assets/characters/rabbit/packed/rabbit_cold_blink.webp",
+    "blink_pos": [
+     439,
+     143
+    ],
+    "talk": "res://assets/characters/rabbit/packed/rabbit_cold_talk.webp",
+    "talk_pos": [
+     509,
+     237
+    ]
+   },
+   "yandere": {
+    "image": "res://assets/characters/rabbit/packed/rabbit_yandere.webp",
+    "blink": "res://assets/characters/rabbit/packed/rabbit_yandere_blink.webp",
+    "blink_pos": [
+     433,
+     129
+    ],
+    "talk": "res://assets/characters/rabbit/packed/rabbit_yandere_talk.webp",
+    "talk_pos": [
+     505,
+     226
+    ]
+   },
+   "surprised": {
+    "image": "res://assets/characters/rabbit/packed/rabbit_sweet.webp",
+    "patch": "res://assets/characters/rabbit/packed/rabbit_surprised_patch.webp",
+    "patch_pos": [
+     430,
+     114
+    ],
+    "blink": "res://assets/characters/rabbit/packed/rabbit_surprised_blink.webp",
+    "blink_pos": [
+     437,
+     135
+    ]
+   },
+   "blush": {
+    "image": "res://assets/characters/rabbit/packed/rabbit_blush.webp",
+    "blink": "res://assets/characters/rabbit/packed/rabbit_blush_blink.webp",
+    "blink_pos": [
+     438,
+     160
+    ],
+    "talk": "res://assets/characters/rabbit/packed/rabbit_blush_talk.webp",
+    "talk_pos": [
+     513,
+     253
+    ]
+   },
+   "teasing": {
+    "image": "res://assets/characters/rabbit/packed/rabbit_teasing.webp",
+    "blink": "res://assets/characters/rabbit/packed/rabbit_teasing_blink.webp",
+    "blink_pos": [
+     449,
+     143
+    ],
+    "talk": "res://assets/characters/rabbit/packed/rabbit_teasing_talk.webp",
+    "talk_pos": [
+     563,
+     236
+    ]
+   },
+   "worried": {
+    "image": "res://assets/characters/rabbit/packed/rabbit_sweet.webp",
+    "patch": "res://assets/characters/rabbit/packed/rabbit_worried_patch.webp",
+    "patch_pos": [
+     433,
+     123
+    ],
+    "blink": "res://assets/characters/rabbit/packed/rabbit_worried_blink.webp",
+    "blink_pos": [
+     440,
+     148
+    ],
+    "talk": "res://assets/characters/rabbit/packed/rabbit_worried_talk.webp",
+    "talk_pos": [
+     517,
+     246
+    ]
+   }
+  }
+ },
+ "char_jester": {
+  "canvas": [
+   1152,
+   1536
+  ],
+  "expressions": {
+   "grin": {
+    "image": "res://assets/characters/jester/packed/jester_grin.webp",
+    "blink": "res://assets/characters/jester/packed/jester_grin_blink.webp",
+    "blink_pos": [
+     393,
+     242
+    ],
+    "talk": "res://assets/characters/jester/packed/jester_grin_talk.webp",
+    "talk_pos": [
+     473,
+     338
+    ]
+   },
+   "laugh": {
+    "image": "res://assets/characters/jester/packed/jester_laugh.webp",
+    "talk": "res://assets/characters/jester/packed/jester_laugh_talk.webp",
+    "talk_pos": [
+     457,
+     282
+    ]
+   },
+   "blank": {
+    "image": "res://assets/characters/jester/packed/jester_grin.webp",
+    "patch": "res://assets/characters/jester/packed/jester_blank_patch.webp",
+    "patch_pos": [
+     350,
+     235
+    ],
+    "blink": "res://assets/characters/jester/packed/jester_blank_blink.webp",
+    "blink_pos": [
+     395,
+     245
+    ],
+    "talk": "res://assets/characters/jester/packed/jester_blank_talk.webp",
+    "talk_pos": [
+     475,
+     341
+    ]
+   },
+   "mad_smile": {
+    "image": "res://assets/characters/jester/packed/jester_grin.webp",
+    "patch": "res://assets/characters/jester/packed/jester_mad_smile_patch.webp",
+    "patch_pos": [
+     346,
+     143
+    ],
+    "blink": "res://assets/characters/jester/packed/jester_mad_smile_blink.webp",
+    "blink_pos": [
+     132,
+     77
+    ],
+    "talk": "res://assets/characters/jester/packed/jester_mad_smile_talk.webp",
+    "talk_pos": [
+     437,
+     275
+    ]
+   },
+   "surprised": {
+    "image": "res://assets/characters/jester/packed/jester_grin.webp",
+    "patch": "res://assets/characters/jester/packed/jester_surprised_patch.webp",
+    "patch_pos": [
+     323,
+     215
+    ],
+    "blink": "res://assets/characters/jester/packed/jester_surprised_blink.webp",
+    "blink_pos": [
+     395,
+     233
+    ],
+    "talk": "res://assets/characters/jester/packed/jester_surprised_talk.webp",
+    "talk_pos": [
+     492,
+     341
+    ]
+   },
+   "sulk": {
+    "image": "res://assets/characters/jester/packed/jester_sulk.webp",
+    "blink": "res://assets/characters/jester/packed/jester_sulk_blink.webp",
+    "blink_pos": [
+     397,
+     253
+    ],
+    "talk": "res://assets/characters/jester/packed/jester_sulk_talk.webp",
+    "talk_pos": [
+     481,
+     349
+    ]
+   },
+   "gentle": {
+    "image": "res://assets/characters/jester/packed/jester_grin.webp",
+    "patch": "res://assets/characters/jester/packed/jester_gentle_patch.webp",
+    "patch_pos": [
+     350,
+     227
+    ],
+    "blink": "res://assets/characters/jester/packed/jester_gentle_blink.webp",
+    "blink_pos": [
+     393,
+     242
+    ],
+    "talk": "res://assets/characters/jester/packed/jester_gentle_talk.webp",
+    "talk_pos": [
+     473,
+     338
+    ]
+   },
+   "annoyed": {
+    "image": "res://assets/characters/jester/packed/jester_grin.webp",
+    "patch": "res://assets/characters/jester/packed/jester_annoyed_patch.webp",
+    "patch_pos": [
+     350,
+     225
+    ],
+    "blink": "res://assets/characters/jester/packed/jester_annoyed_blink.webp",
+    "blink_pos": [
+     400,
+     252
+    ],
+    "talk": "res://assets/characters/jester/packed/jester_annoyed_talk.webp",
+    "talk_pos": [
+     480,
+     348
+    ]
+   }
+  }
+ },
+ "char_knight": {
+  "canvas": [
+   1152,
+   1536
+  ],
+  "expressions": {
+   "idle": {
+    "image": "res://assets/characters/knight/packed/knight_idle.webp"
+   },
+   "guard": {
+    "image": "res://assets/characters/knight/packed/knight_guard.webp",
+    "blink": "res://assets/characters/knight/packed/knight_guard_blink.webp",
+    "blink_pos": [
+     469,
+     170
+    ]
+   },
+   "blush_turn": {
+    "image": "res://assets/characters/knight/packed/knight_blush_turn.webp",
+    "blink": "res://assets/characters/knight/packed/knight_blush_turn_blink.webp",
+    "blink_pos": [
+     682,
+     197
+    ]
+   },
+   "kneel": {
+    "image": "res://assets/characters/knight/packed/knight_kneel.webp",
+    "blink": "res://assets/characters/knight/packed/knight_kneel_blink.webp",
+    "blink_pos": [
+     571,
+     511
+    ]
+   },
+   "alert": {
+    "image": "res://assets/characters/knight/packed/knight_alert.webp",
+    "blink": "res://assets/characters/knight/packed/knight_alert_blink.webp",
+    "blink_pos": [
+     476,
+     152
+    ]
+   },
+   "tilt": {
+    "image": "res://assets/characters/knight/packed/knight_tilt.webp",
+    "blink": "res://assets/characters/knight/packed/knight_tilt_blink.webp",
+    "blink_pos": [
+     487,
+     141
+    ]
+   },
+   "downcast": {
+    "image": "res://assets/characters/knight/packed/knight_downcast.webp",
+    "blink": "res://assets/characters/knight/packed/knight_downcast_blink.webp",
+    "blink_pos": [
+     636,
+     328
+    ]
+   },
+   "resolve": {
+    "image": "res://assets/characters/knight/packed/knight_resolve.webp"
+   }
+  }
+ },
+ "char_arthur": {
+  "canvas": [
+   1152,
+   1536
+  ],
+  "expressions": {
+   "grace": {
+    "image": "res://assets/characters/arthur/packed/arthur_grace.webp",
+    "blink": "res://assets/characters/arthur/packed/arthur_grace_blink.webp",
+    "blink_pos": [
+     427,
+     202
+    ],
+    "talk": "res://assets/characters/arthur/packed/arthur_grace_talk.webp",
+    "talk_pos": [
+     495,
+     297
+    ]
+   },
+   "melancholy": {
+    "image": "res://assets/characters/arthur/packed/arthur_melancholy.webp",
+    "blink": "res://assets/characters/arthur/packed/arthur_melancholy_blink.webp",
+    "blink_pos": [
+     428,
+     246
+    ],
+    "talk": "res://assets/characters/arthur/packed/arthur_melancholy_talk.webp",
+    "talk_pos": [
+     496,
+     326
+    ]
+   },
+   "muse": {
+    "image": "res://assets/characters/arthur/packed/arthur_grace.webp",
+    "patch": "res://assets/characters/arthur/packed/arthur_muse_patch.webp",
+    "patch_pos": [
+     422,
+     191
+    ],
+    "blink": "res://assets/characters/arthur/packed/arthur_muse_blink.webp",
+    "blink_pos": [
+     431,
+     202
+    ],
+    "talk": "res://assets/characters/arthur/packed/arthur_muse_talk.webp",
+    "talk_pos": [
+     495,
+     297
+    ]
+   },
+   "obsessed": {
+    "image": "res://assets/characters/arthur/packed/arthur_grace.webp",
+    "patch": "res://assets/characters/arthur/packed/arthur_obsessed_patch.webp",
+    "patch_pos": [
+     155,
+     46
+    ],
+    "blink": "res://assets/characters/arthur/packed/arthur_obsessed_blink.webp",
+    "blink_pos": [
+     432,
+     207
+    ],
+    "talk": "res://assets/characters/arthur/packed/arthur_obsessed_talk.webp",
+    "talk_pos": [
+     491,
+     300
+    ]
+   },
+   "surprised": {
+    "image": "res://assets/characters/arthur/packed/arthur_surprised.webp",
+    "blink": "res://assets/characters/arthur/packed/arthur_surprised_blink.webp",
+    "blink_pos": [
+     425,
+     187
+    ],
+    "talk": "res://assets/characters/arthur/packed/arthur_surprised_talk.webp",
+    "talk_pos": [
+     496,
+     293
+    ]
+   },
+   "cold_anger": {
+    "image": "res://assets/characters/arthur/packed/arthur_grace.webp",
+    "patch": "res://assets/characters/arthur/packed/arthur_cold_anger_patch.webp",
+    "patch_pos": [
+     404,
+     191
+    ],
+    "blink": "res://assets/characters/arthur/packed/arthur_cold_anger_blink.webp",
+    "blink_pos": [
+     427,
+     202
+    ],
+    "talk": "res://assets/characters/arthur/packed/arthur_cold_anger_talk.webp",
+    "talk_pos": [
+     494,
+     301
+    ]
+   },
+   "tender": {
+    "image": "res://assets/characters/arthur/packed/arthur_tender.webp",
+    "blink": "res://assets/characters/arthur/packed/arthur_tender_blink.webp",
+    "blink_pos": [
+     429,
+     189
+    ],
+    "talk": "res://assets/characters/arthur/packed/arthur_tender_talk.webp",
+    "talk_pos": [
+     510,
+     290
+    ]
+   },
+   "despair": {
+    "image": "res://assets/characters/arthur/packed/arthur_grace.webp",
+    "patch": "res://assets/characters/arthur/packed/arthur_despair_patch.webp",
+    "patch_pos": [
+     101,
+     163
+    ],
+    "blink": "res://assets/characters/arthur/packed/arthur_despair_blink.webp",
+    "blink_pos": [
+     427,
+     191
+    ],
+    "talk": "res://assets/characters/arthur/packed/arthur_despair_talk.webp",
+    "talk_pos": [
+     490,
+     295
+    ]
+   }
+  }
+ },
+ "char_manager": {
+  "canvas": [
+   1152,
+   1536
+  ],
+  "expressions": {
+   "lazy": {
+    "image": "res://assets/characters/manager/packed/manager_lazy.webp",
+    "blink": "res://assets/characters/manager/packed/manager_lazy_blink.webp",
+    "blink_pos": [
+     421,
+     122
+    ],
+    "talk": "res://assets/characters/manager/packed/manager_lazy_talk.webp",
+    "talk_pos": [
+     490,
+     225
+    ]
+   },
+   "sigh": {
+    "image": "res://assets/characters/manager/packed/manager_sigh.webp",
+    "talk": "res://assets/characters/manager/packed/manager_sigh_talk.webp",
+    "talk_pos": [
+     498,
+     213
+    ]
+   },
+   "harpy_wings": {
+    "image": "res://assets/characters/manager/packed/manager_harpy_wings.webp",
+    "blink": "res://assets/characters/manager/packed/manager_harpy_wings_blink.webp",
+    "blink_pos": [
+     421,
+     122
+    ],
+    "talk": "res://assets/characters/manager/packed/manager_harpy_wings_talk.webp",
+    "talk_pos": [
+     490,
+     225
+    ]
+   },
+   "grin": {
+    "image": "res://assets/characters/manager/packed/manager_grin.webp",
+    "blink": "res://assets/characters/manager/packed/manager_grin_blink.webp",
+    "blink_pos": [
+     421,
+     122
+    ],
+    "talk": "res://assets/characters/manager/packed/manager_grin_talk.webp",
+    "talk_pos": [
+     489,
+     220
+    ]
+   },
+   "serious": {
+    "image": "res://assets/characters/manager/packed/manager_lazy.webp",
+    "patch": "res://assets/characters/manager/packed/manager_serious_patch.webp",
+    "patch_pos": [
+     419,
+     79
+    ],
+    "blink": "res://assets/characters/manager/packed/manager_serious_blink.webp",
+    "blink_pos": [
+     422,
+     124
+    ],
+    "talk": "res://assets/characters/manager/packed/manager_serious_talk.webp",
+    "talk_pos": [
+     495,
+     231
+    ]
+   },
+   "worried": {
+    "image": "res://assets/characters/manager/packed/manager_worried.webp",
+    "blink": "res://assets/characters/manager/packed/manager_worried_blink.webp",
+    "blink_pos": [
+     424,
+     144
+    ],
+    "talk": "res://assets/characters/manager/packed/manager_worried_talk.webp",
+    "talk_pos": [
+     483,
+     241
+    ]
+   },
+   "surprised": {
+    "image": "res://assets/characters/manager/packed/manager_surprised.webp",
+    "blink": "res://assets/characters/manager/packed/manager_surprised_blink.webp",
+    "blink_pos": [
+     417,
+     103
+    ],
+    "talk": "res://assets/characters/manager/packed/manager_surprised_talk.webp",
+    "talk_pos": [
+     496,
+     217
+    ]
+   }
+  }
+ }
+}

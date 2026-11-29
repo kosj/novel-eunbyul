@@ -61,6 +61,7 @@ const PALETTE := {
 	"black": Color(0, 0, 0), "teal": Color(0.2, 0.75, 0.7),
 }
 const CUT_IN := preload("res://scenes/fx/cut_in.gd")
+const PORTRAIT_SCRIPT := preload("res://scenes/portraits/amour_portrait.gd")
 
 
 static func to_color(c: Variant) -> Color:
@@ -104,17 +105,31 @@ func glitch(amount := 0.6, duration := 0.5) -> void:
 ## Full-screen character cut-in for emotional peaks (awaited).
 ## `expression` falls back to the character's current portrait image.
 func cut_in(character: String, expression := "", suit := "heart") -> void:
-	var folder := character.trim_prefix("char_")
-	var path := "res://assets/characters/%s/%s_%s.webp" % [folder, folder, expression]
-	if expression.is_empty() or not ResourceLoader.exists(path):
-		path = "res://assets/characters/%s/%s_base.webp" % [folder, folder]
 	var node: Control = CUT_IN.new()
-	node.texture = load(path) if ResourceLoader.exists(path) else null
+	node.texture = _expression_texture(character, expression)
 	node.suit = suit
 	_overlay_layer.add_child(node)
 	shake(18.0, 0.45)
 	glitch(0.35, 0.4)
 	await node.play(maxf(_strength(), 0.35))
+
+
+## Whole-figure texture of a character expression, rebuilt from the packed
+## body + face patch layout the portraits use.
+func _expression_texture(character: String, expression: String) -> Texture2D:
+	var res := DialogicResourceUtil.get_character_resource(character)
+	if res == null:
+		return null
+	if expression.is_empty() or not res.portraits.has(expression):
+		expression = res.default_portrait
+	var ov: Dictionary = res.portraits.get(expression, {}).get("export_overrides", {})
+	var img_path: String = str_to_var(ov.get("image", '""'))
+	if img_path.is_empty() or not ResourceLoader.exists(img_path):
+		return null
+	var patch_path: String = str_to_var(ov.get("patch_image", '""'))
+	var patch: Texture2D = load(patch_path) if not patch_path.is_empty() and ResourceLoader.exists(patch_path) else null
+	var pos: Vector2 = str_to_var(ov.get("patch_pos", "Vector2(0, 0)"))
+	return PORTRAIT_SCRIPT.compose_expression(load(img_path), patch, pos)
 
 
 ## Camera push-in on a joined character (reference: close-up at the climax).

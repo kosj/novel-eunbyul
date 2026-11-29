@@ -16,6 +16,13 @@ extends DialogicPortrait
 @export_file("*.png", "*.webp") var image := ""
 @export_file("*.png", "*.webp") var blink_image := ""
 @export_file("*.png", "*.webp") var talk_image := ""
+## Expression patch drawn over `image` (sprite dicing: only the changed face
+## area is stored per expression). Positions are in `image` pixel coordinates.
+@export_file("*.png", "*.webp") var patch_image := ""
+@export var patch_pos := Vector2.ZERO
+## Cropped overlay positions; (-1, -1) = overlay covers the whole canvas.
+@export var blink_pos := Vector2(-1, -1)
+@export var talk_pos := Vector2(-1, -1)
 ## Move played when this expression appears: "", "hop", "shake", "drop", "flash", "lean"
 @export var reaction := ""
 
@@ -34,6 +41,8 @@ var _base: Sprite2D
 var _prev: Sprite2D
 var _blink: Sprite2D
 var _talk: Sprite2D
+var _patch: Sprite2D
+var _prev_patch: Sprite2D
 var _has_shown := false
 var _talking := false
 var _blink_timer := 0.0
@@ -44,11 +53,7 @@ var _dim_tween: Tween
 
 
 func _ready() -> void:
-	_rig = $Rig
-	_base = $Rig/Base
-	_prev = $Rig/Prev
-	_blink = $Rig/Blink
-	_talk = $Rig/Talk
+	_ready_nodes()
 	if Engine.is_editor_hint():
 		return
 	_rig.modulate = Color.WHITE if state_highlighted else DIM_COLOR
@@ -73,13 +78,17 @@ func _update_portrait(passed_character: DialogicCharacter, passed_portrait: Stri
 	if _base == null:
 		_ready_nodes()
 	var new_tex: Texture2D = _load_tex(image)
-	if changed and _base.texture != null and new_tex != _base.texture and not Engine.is_editor_hint():
-		_crossfade_to(new_tex)
+	var new_patch: Texture2D = _load_tex(patch_image)
+	if changed and _base.texture != null and not Engine.is_editor_hint() \
+			and (new_tex != _base.texture or new_patch != _patch.texture):
+		_crossfade_to(new_tex, new_patch)
 	else:
 		_set_tex(_base, new_tex)
 		_base.modulate.a = 1.0
-	_set_tex(_blink, _load_tex(blink_image))
-	_set_tex(_talk, _load_tex(talk_image))
+		_place(_patch, new_patch, patch_pos)
+		_patch.modulate.a = 1.0
+	_place(_blink, _load_tex(blink_image), blink_pos)
+	_place(_talk, _load_tex(talk_image), talk_pos)
 	_blink.visible = false
 	_talk.visible = false
 	set_meta("texture_holder_node", _base)
@@ -105,7 +114,7 @@ func _unhighlight() -> void:
 
 
 func _set_mirror(is_mirrored: bool) -> void:
-	for s in [_base, _prev, _blink, _talk]:
+	for s in [_base, _prev, _blink, _talk, _patch, _prev_patch]:
 		if s:
 			s.flip_h = is_mirrored
 
@@ -204,18 +213,35 @@ func _process(delta: float) -> void:
 			_talk_timer = TALK_FLAP * randf_range(0.8, 1.3)
 
 
-func _crossfade_to(new_tex: Texture2D) -> void:
+func _crossfade_to(new_tex: Texture2D, new_patch: Texture2D = null) -> void:
 	if _fade_tween:
 		_fade_tween.kill()
-	_set_tex(_prev, _base.texture)
-	_prev.modulate.a = 1.0
-	_prev.visible = true
-	_set_tex(_base, new_tex)
-	_base.modulate.a = 0.0
+	var old_patch := _patch.texture
+	var old_patch_pos := _patch.position
 	_fade_tween = create_tween().set_parallel(true)
-	_fade_tween.tween_property(_base, "modulate:a", 1.0, FADE_TIME).set_trans(Tween.TRANS_SINE)
-	_fade_tween.tween_property(_prev, "modulate:a", 0.0, FADE_TIME * 1.2).set_trans(Tween.TRANS_SINE)
-	_fade_tween.chain().tween_callback(func(): _prev.visible = false)
+	if new_tex != _base.texture:
+		# different body: fade the whole old figure (body + its patch) out
+		_set_tex(_prev, _base.texture)
+		_prev.modulate.a = 1.0
+		_prev.visible = true
+		_set_tex(_base, new_tex)
+		_base.modulate.a = 0.0
+		_fade_tween.tween_property(_base, "modulate:a", 1.0, FADE_TIME).set_trans(Tween.TRANS_SINE)
+		_fade_tween.tween_property(_prev, "modulate:a", 0.0, FADE_TIME * 1.2).set_trans(Tween.TRANS_SINE)
+	# same body: only the face patch changes; the old one stays underneath the
+	# fading-in new one so the default face never flashes through
+	_prev_patch.texture = old_patch
+	_prev_patch.centered = false
+	_prev_patch.position = old_patch_pos
+	_prev_patch.modulate.a = 1.0
+	_prev_patch.visible = old_patch != null
+	_place(_patch, new_patch, patch_pos)
+	_patch.modulate.a = 0.0
+	_fade_tween.tween_property(_patch, "modulate:a", 1.0, FADE_TIME).set_trans(Tween.TRANS_SINE)
+	_fade_tween.tween_property(_prev_patch, "modulate:a", 0.0, FADE_TIME * 1.3).set_trans(Tween.TRANS_SINE)
+	_fade_tween.chain().tween_callback(func():
+		_prev.visible = false
+		_prev_patch.visible = false)
 
 
 func _tween_dim(color: Color, scale_to: Vector2) -> void:
@@ -252,12 +278,52 @@ func _ready_nodes() -> void:
 	_prev = $Rig/Prev
 	_blink = $Rig/Blink
 	_talk = $Rig/Talk
+	if _patch == null:
+		# draw order: Prev, PrevPatch, Base, Patch, Blink, Talk
+		_prev_patch = Sprite2D.new()
+		_prev_patch.name = "PrevPatch"
+		_prev_patch.visible = false
+		_rig.add_child(_prev_patch)
+		_rig.move_child(_prev_patch, _prev.get_index() + 1)
+		_patch = Sprite2D.new()
+		_patch.name = "Patch"
+		_rig.add_child(_patch)
+		_rig.move_child(_patch, _base.get_index() + 1)
 
 
 func _load_tex(path: String) -> Texture2D:
 	if path.is_empty() or not ResourceLoader.exists(path):
 		return null
 	return load(path)
+
+
+## Place a cropped layer at `pos` (pixels of the full canvas). pos (-1, -1)
+## means the layer is a full-canvas image like the base.
+func _place(sprite: Sprite2D, tex: Texture2D, pos: Vector2) -> void:
+	sprite.texture = tex
+	sprite.centered = false
+	if tex == null:
+		return
+	if pos.x < 0.0 or _base.texture == null:
+		sprite.position = tex.get_size() * Vector2(-0.5, -1.0)
+	else:
+		sprite.position = _base.texture.get_size() * Vector2(-0.5, -1.0) + pos
+
+
+## Full expression image (body + patch) for effects such as the cut-in.
+static func compose_expression(base: Texture2D, patch: Texture2D, pos: Vector2) -> Texture2D:
+	if patch == null:
+		return base
+	var img := base.get_image()
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	var p := patch.get_image()
+	if p.is_compressed():
+		p.decompress()
+	p.convert(Image.FORMAT_RGBA8)
+	img.blend_rect(p, Rect2i(Vector2i.ZERO, p.get_size()), Vector2i(pos))
+	return ImageTexture.create_from_image(img)
 
 
 ## Sprites are anchored bottom-center at the portrait root (Dialogic pivot).
