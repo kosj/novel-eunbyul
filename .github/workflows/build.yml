@@ -20,6 +20,13 @@ jobs:
           unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
       - name: Import project
         run: godot --headless --path . --import
+      - name: Self-tests (input advance, save/load round trip)
+        run: |
+          set -e
+          timeout 60 godot --headless --path . res://scenes/tests/input_advance.tscn | tee t1.log
+          grep -q "\[test\] input_advance OK" t1.log
+          timeout 120 godot --headless --path . res://scenes/tests/save_roundtrip.tscn | tee t2.log
+          grep -q "\[test\] save_roundtrip OK" t2.log
       - name: Play the prologue in every language and branch
         run: |
           set -e

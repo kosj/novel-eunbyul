@@ -30,7 +30,30 @@ var _values := DEFAULTS.duplicate()
 
 
 func _ready() -> void:
+	_ensure_input_actions()
 	load_settings()
+
+
+## Dialogic's editor plugin normally writes `dialogic_default_action` into
+## project.godot, but the plugin never runs in our headless/CI pipeline, so the
+## action is registered here at startup (same events as the plugin's default).
+func _ensure_input_actions() -> void:
+	const ACTION := &"dialogic_default_action"
+	if InputMap.has_action(ACTION):
+		return
+	InputMap.add_action(ACTION, 0.5)
+	for key in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE, KEY_X]:
+		var ev := InputEventKey.new()
+		ev.keycode = key
+		InputMap.action_add_event(ACTION, ev)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.device = -1
+	InputMap.action_add_event(ACTION, click)
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_A
+	InputMap.action_add_event(ACTION, pad)
 
 
 func get_value(key: StringName) -> Variant:
