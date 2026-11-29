@@ -50,6 +50,23 @@ variables={
 "affection_rabbit": 0,
 "current_minute": 0,
 "encroachment": 0,
+"fx": {
+"black": "08030d",
+"crimson": "bf1a33",
+"dawn": "fff2d9",
+"gold": "ffdb8c",
+"steel": "99a6cc",
+"violet": "a37ae0"
+},
+"night1": {
+"arthur": 0,
+"jester": 0,
+"knight": 0,
+"rabbit": 0,
+"rescued": 0,
+"tower": 0,
+"visits": 0
+},
 "reality_anchor": 0
 }
 layout/default_style="res://dialogic/styles/amour_style.tres"

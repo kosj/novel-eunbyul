@@ -34,3 +34,4 @@ char_rabbit (teasing): 이 호텔의 밤은 아주 길답니다. 길을 잃지 �
 	char_rabbit (blush): 기꺼이요, 마이 스윗 컵케이크. 시간은… 넉넉하니까요. #id:pro015
 do GameState.advance_time(10)
 char_rabbit (yandere): …6시 같은 건, 오지 않을지도 모르지만요. #id:pro016
+jump chapter1/
