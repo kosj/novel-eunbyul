@@ -33,7 +33,7 @@ jobs:
           for L in ko en ja; do
             for C in 0 1; do
               echo "::group::locale=$L choice=$C"
-              timeout 120 godot --headless --path . -- --autoplay --locale=$L --choice=$C | tee run.log
+              timeout 600 godot --headless --path . -- --autoplay --locale=$L --choice=$C | tee run.log
               grep -q "\[autoplay\] END" run.log
               echo "::endgroup::"
             done

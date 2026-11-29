@@ -41,6 +41,7 @@ directories/dch_directory={
 "char_rabbit": "res://dialogic/characters/char_rabbit.dch"
 }
 directories/dtl_directory={
+"chapter1": "res://dialogic/timelines/chapter1.dtl",
 "prologue": "res://dialogic/timelines/prologue.dtl"
 }
 variables={

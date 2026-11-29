@@ -93,16 +93,19 @@ func _parse_args() -> Dictionary:
 
 
 func _on_question_shown(info: Dictionary) -> void:
-	var choices: Array = info.get("choices", [])
+	# only the cards the player can actually see and press
+	var choices: Array = info.get("choices", []).filter(
+		func(c: Dictionary) -> bool: return c.get("visible", true) and not c.get("disabled", false))
 	var idx := clampi(_choice_index, 0, maxi(choices.size() - 1, 0))
 	# choices ignore input for a short moment after appearing
 	await get_tree().create_timer(0.6).timeout
 	if _demo:
 		# glance over every card, then settle on the chosen one
 		for i in choices.size():
-			Dialogic.Choices.focus_choice(i + 1)
+			Dialogic.Choices.focus_choice(int(choices[i].get("button_index", i + 1)))
 			await get_tree().create_timer(0.7).timeout
-		Dialogic.Choices.focus_choice(idx + 1)
+		if not choices.is_empty():
+			Dialogic.Choices.focus_choice(int(choices[idx].get("button_index", idx + 1)))
 		await get_tree().create_timer(0.9).timeout
 	print("[autoplay] choose #%d of %d" % [idx, choices.size()])
 	Dialogic.Choices._on_choice_selected(choices[idx] if not choices.is_empty() else {})
