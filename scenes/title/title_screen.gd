@@ -21,6 +21,9 @@ const FOG_SHADER := preload("res://shaders/title_fog.gdshader")
 
 const BG_PATH := "res://assets/bg/bg_title.webp"
 const EMBLEM_PATH := "res://assets/ui/title_emblem.webp"
+## The crest beside the logo (and its drawn-dial fallback) is switched off: the
+## title reads cleaner with the wordmark alone over the hotel.
+const SHOW_EMBLEM := false
 const SAVE_SERVICE_PATH := "res://scenes/ui/menus/save_service.gd"
 const FIRST_TIMELINE := "prologue"
 const VERSION := "v0.3 · vertical slice"
@@ -163,8 +166,9 @@ func _build() -> void:
 	_dial.pivot_offset = _dial.size / 2.0
 	_dial.minutes_to_midnight = 180.0
 	_stage.add_child(_dial)
+	_dial.visible = SHOW_EMBLEM
 
-	if ResourceLoader.exists(EMBLEM_PATH):
+	if SHOW_EMBLEM and ResourceLoader.exists(EMBLEM_PATH):
 		# the hotel crest sits beside the wordmark (placed in _relabel once the
 		# title is measured); the drawn dial is only a fallback without it
 		_dial.visible = false
