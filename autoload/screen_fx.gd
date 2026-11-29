@@ -13,6 +13,11 @@ extends Node
 ##   do ScreenFX.midnight_reveal()  sweep it away like a clock hand
 ##   do ScreenFX.glitch(0.6)        madness spike
 ##   do ScreenFX.shake(14, 0.4)
+##   do ScreenFX.flash("gold", 0.5)            colour by palette name or "#rrggbb"
+##   do ScreenFX.cut_in("char_rabbit", "yandere", "heart")   emotional-peak cut-in
+##   do ScreenFX.closeup("char_rabbit")         push the camera in on a speaker
+##   do ScreenFX.closeup_end("char_rabbit")
+##   do ScreenFX.rewind(50)                     the Clocktower turning time back
 
 const POST_SHADER := preload("res://shaders/screen_post.gdshader")
 const WIPE_SHADER := preload("res://shaders/clock_wipe.gdshader")
@@ -25,6 +30,7 @@ var _hud_root: Control
 var _clock: NightClock
 var _warning: Label
 var _sparkles: CPUParticles2D
+var _overlay_layer: CanvasLayer
 
 var _glitch := 0.0
 var _pulse := 0.0
@@ -47,7 +53,27 @@ func _ready() -> void:
 
 #region public API
 
-func flash(color := Color.WHITE, peak := 0.6, duration := 0.4) -> void:
+## Named colours usable from timelines (Dialogic `do` splits on commas, so a
+## Color(r, g, b) literal can't be passed there).
+const PALETTE := {
+	"white": Color(1, 0.98, 0.94), "gold": Color(1.0, 0.82, 0.42), "crimson": Color(0.78, 0.08, 0.2),
+	"violet": Color(0.55, 0.3, 0.95), "steel": Color(0.75, 0.82, 0.9), "dawn": Color(1.0, 0.88, 0.75),
+	"black": Color(0, 0, 0), "teal": Color(0.2, 0.75, 0.7),
+}
+const CUT_IN := preload("res://scenes/fx/cut_in.gd")
+
+
+static func to_color(c: Variant) -> Color:
+	if c is Color:
+		return c
+	var key := String(c).strip_edges().to_lower()
+	if PALETTE.has(key):
+		return PALETTE[key]
+	return Color.from_string(key, Color.WHITE)
+
+
+func flash(color: Variant = Color.WHITE, peak := 0.6, duration := 0.4) -> void:
+	color = to_color(color)
 	peak *= _strength()
 	if peak <= 0.0:
 		return
@@ -73,6 +99,50 @@ func glitch(amount := 0.6, duration := 0.5) -> void:
 	_glitch = amount * _strength()
 	var t := create_tween()
 	t.tween_property(self, "_glitch", 0.0, duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+
+
+## Full-screen character cut-in for emotional peaks (awaited).
+## `expression` falls back to the character's current portrait image.
+func cut_in(character: String, expression := "", suit := "heart") -> void:
+	var folder := character.trim_prefix("char_")
+	var path := "res://assets/characters/%s/%s_%s.webp" % [folder, folder, expression]
+	if expression.is_empty() or not ResourceLoader.exists(path):
+		path = "res://assets/characters/%s/%s_base.webp" % [folder, folder]
+	var node: Control = CUT_IN.new()
+	node.texture = load(path) if ResourceLoader.exists(path) else null
+	node.suit = suit
+	_overlay_layer.add_child(node)
+	shake(18.0, 0.45)
+	glitch(0.35, 0.4)
+	await node.play(maxf(_strength(), 0.35))
+
+
+## Camera push-in on a joined character (reference: close-up at the climax).
+func closeup(character: String, amount := 1.45, duration := 0.45) -> void:
+	var p := _portrait(character)
+	if p and p.has_method(&"set_closeup"):
+		p.call(&"set_closeup", amount, duration)
+		await get_tree().create_timer(duration).timeout
+
+
+func closeup_end(character: String, duration := 0.4) -> void:
+	await closeup(character, 1.0, duration)
+
+
+## Time turning backwards: violet flash, reverse glitch, "-N min" floater.
+func rewind(minutes := 50) -> void:
+	flash("violet", 0.55, 0.9)
+	glitch(0.8, 1.1)
+	shake(10.0, 0.6)
+	_float_text("⟲ " + tr("ui/time_rewound") % minutes)
+	await get_tree().create_timer(0.9).timeout
+
+
+func _portrait(character: String) -> Node:
+	var res := DialogicResourceUtil.get_character_resource(character)
+	if res == null:
+		return null
+	return Dialogic.Portraits.get_character_portrait(res)
 
 
 ## Midnight bell: `count` strikes of gold light and a low shake.
@@ -166,7 +236,7 @@ func _layout() -> CanvasLayer:
 
 func _on_minute_changed(minute: int, delta: int) -> void:
 	_clock.set_minute(minute, _hud_visible)
-	if delta > 0 and _hud_visible:
+	if delta > 0 and _hud_visible:  # negative deltas are announced by rewind()
 		_float_text(tr("ui/time_passed") % delta)
 
 
@@ -251,6 +321,7 @@ func _build_overlay() -> void:
 	layer.layer = 70
 	layer.name = "Overlay"
 	add_child(layer)
+	_overlay_layer = layer
 	_wipe = TextureRect.new()
 	_wipe.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_wipe.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

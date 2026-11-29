@@ -6,3 +6,4 @@ ui/role/char_arthur,0번 연회장의 마에스트로,Maestro of Banquet Hall Ze
 ui/role/char_manager,호텔 아무르의 사장,Owner of Hotel Amour,ホテル・アムールの主
 ui/time_passed,+%d분,+%d min,+%d分
 ui/dawn_warning,새벽 6시까지 %d분,%d minutes until six,夜明けの六時まで%d分
+ui/time_rewound,-%d분,-%d min,-%d分

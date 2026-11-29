@@ -205,3 +205,17 @@ func _on_dialogic_variable_changed(info: Dictionary) -> void:
 		_mirroring = true
 		set(name, int(info.get("new_value", 0)))
 		_mirroring = false
+
+
+## Gallery: mark an event CG as seen (persists across playthroughs).
+const GALLERY_CFG := "user://gallery.cfg"
+
+func unlock_cg(id: String) -> void:
+	var cfg := ConfigFile.new()
+	cfg.load(GALLERY_CFG)
+	var seen := PackedStringArray(cfg.get_value("gallery", "unlocked", PackedStringArray()))
+	if id in seen:
+		return
+	seen.append(id)
+	cfg.set_value("gallery", "unlocked", seen)
+	cfg.save(GALLERY_CFG)

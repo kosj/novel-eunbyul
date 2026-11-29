@@ -34,6 +34,7 @@ elif {current_minute} >= 330:
 	jump dawn_warning
 if {night1.visits} == 0:
 	jump hub_first
+[background arg="res://assets/bg/bg_staff_corridor.webp" fade="0.8"]
 if {current_minute} >= 270:
 	괘종시계의 초침 소리가 복도 끝까지 따라붙는다. 새벽이 멀지 않았다. #id:c1h011
 elif {night1.visits} >= 3:
@@ -113,9 +114,14 @@ char_rabbit (teasing): 청소는 나중에 해도 돼요. 일단 앉으세요. �
 	set {affection_rabbit} += 2
 	set {encroachment} += 1
 	do GameState.advance_time(25)
-	char_rabbit (sweet): 착하기도 하지. 각설탕은 세 개, 맞죠? 묻지 않아도 알아요. #id:c1r007
+	leave char_rabbit [animation="fade out" length="0.4"]
+	[background arg="res://assets/cg/cg_01.webp" fade="0.9"]
+	do GameState.unlock_cg("cg_01")
+	char_rabbit: 착하기도 하지. 각설탕은 세 개, 맞죠? 묻지 않아도 알아요. #id:c1r007
 	찻잔을 비우자 혀끝의 단맛이 이상하게 오래 남았다. 그사이 벽시계 하나가 슬그머니 거꾸로 돌기 시작했다. #id:c1r008
-	char_rabbit (blush): 누가 저랑 차를 마셔 준 건 정말 오랜만이에요, 마이 스윗 컵케이크. #id:c1r009
+	char_rabbit: 누가 저랑 차를 마셔 준 건 정말 오랜만이에요, 마이 스윗 컵케이크. #id:c1r009
+	[background arg="res://assets/bg/bg_royal_suite.webp" fade="0.9"]
+	join char_rabbit (blush) center [animation="fade in" length="0.4"]
 - 일하러 왔어요. 청소부터 할게요. #id:c1r010
 	set {reality_anchor} += 1
 	do GameState.advance_time(10)
@@ -132,10 +138,12 @@ char_rabbit (teasing): 청소는 나중에 해도 돼요. 일단 앉으세요. �
 do GameState.advance_time(25)
 걸레를 쥔 손목에서 째깍, 하고 손목시계가 울었다. 벼룩시장에서 산 싸구려 시계였다. #id:c1r017
 char_rabbit (cold): …그 시계. 시끄럽네요. #id:c1r018
-do ScreenFX.shake(10.0, 0.4)
+do ScreenFX.cut_in("char_rabbit", "yandere", "heart")
+do ScreenFX.closeup("char_rabbit", 1.35)
 char_rabbit (yandere): 6시를 향해 가는 소리잖아요. 스위티가 저를 두고 떠나는 소리. 저, 그 소리가 정말 싫어요. #id:c1r019
 char_rabbit (yandere): 그러니까… 저한테 주세요. 네? #id:c1r020
 - …잠깐만이라면요. #id:c1r021
+	do ScreenFX.closeup_end("char_rabbit")
 	set {affection_rabbit} += 1
 	set {encroachment} += 2
 	do GameState.advance_time(15)
@@ -146,6 +154,7 @@ char_rabbit (yandere): 그러니까… 저한테 주세요. 네? #id:c1r020
 - 이건 제 거예요. 못 드려요. #id:c1r025
 	set {reality_anchor} += 1
 	char_rabbit (cold): …그래요? #id:c1r026
+	do ScreenFX.closeup_end("char_rabbit")
 	char_rabbit (sweet): 후후, 놀랐죠? 농담이라니까요, 허니. 스위티 물건을 뺏을 리가 없잖아요. 아직은요. #id:c1r027
 char_rabbit (sweet): 또 와 주세요, 마이 스윗 컵케이크. 6시가 오기 전에… 꼭요. #id:c1r028
 leave char_rabbit [animation="fade out down" length="0.5"]
@@ -181,8 +190,8 @@ char_jester (grin): 카드 한 장 뽑았어. 무늬를 맞혀 봐. 하트일까
 	set {affection_jester} += 1
 	set {encroachment} += 1
 	do GameState.advance_time(10)
+	do ScreenFX.cut_in("char_jester", "mad_smile", "diamond")
 	char_jester (mad_smile): 땡. 정답은… 조커. #id:c1j016
-	do ScreenFX.glitch(0.6, 0.5)
 	char_jester (laugh): 처음부터 조커밖에 없었어! 이 카니발에서 이기는 사람은 아무도 없거든. 아하하! #id:c1j017
 do GameState.advance_time(25)
 청소하는 동안, 벽에 걸린 가면들의 시선이 자꾸만 등에 박혔다. 그중 하나는 낯익은 청소부 모자를 쓰고 있었다. #id:c1j018
@@ -310,8 +319,10 @@ char_arthur (tender): 아가씨. 단 한 음이라도 좋습니다. 저를 위�
 	set {encroachment} += 1
 	do GameState.advance_time(15)
 	서툰 허밍이 텅 빈 홀에 번졌다. 오르간이 숨을 죽이고, 그 음을 조심스럽게 따라왔다. #id:c1a021
+	do ScreenFX.cut_in("char_arthur", "obsessed", "spade")
+	do ScreenFX.closeup("char_arthur", 1.3)
 	char_arthur (obsessed): 이것이었습니다. 이 한 음을 오십 년 동안… 나의 뮤즈. #id:c1a022
-	do ScreenFX.flash(Color({fx.violet}), 0.45, 0.6)
+	do ScreenFX.closeup_end("char_arthur")
 	char_arthur (tender): 부디 다음 밤에도 이 홀을 잊지 마십시오. 다음 소절이 당신을 기다릴 테니. #id:c1a023
 - 오늘은 안 될 것 같아요. #id:c1a024
 	set {reality_anchor} += 1
@@ -339,9 +350,8 @@ char_rabbit (sweet): 반대로 태엽을 감아 주면… 6시 종이 제때 울
 - 큰 바늘을 거꾸로 민다. #id:c1t008
 	set {encroachment} += 3
 	set {affection_rabbit} += 2
-	do ScreenFX.glitch(0.9, 0.9)
 	do GameState.advance_time(-50)
-	do ScreenFX.shake(16.0, 0.7)
+	do ScreenFX.rewind(50)
 	끼이이익—. 바늘이 거꾸로 밀려나는 소리가 뼛속까지 울렸다. 손목시계의 초침이 비명을 지르며 뒤로 달렸다. #id:c1t009
 	char_rabbit (yandere): 아아… 착해라. 이제 밤이 조금 길어졌어요. 우리 둘만의 오십 분이에요, 마이 스윗 컵케이크. #id:c1t010
 	내 그림자가 바닥에서 반 박자 늦게 따라 움직였다. 아니, 저게 정말 내 그림자였던가. #id:c1t011
@@ -378,6 +388,7 @@ elif {current_minute} < 270:
 	로비의 괘종시계는 아직 한참 남은 시간을 가리키고 있었다. 너무 일찍 돌아온 걸까. #id:c1e002
 else:
 	카트 바퀴 소리가 로비에 길게 울렸다. 괘종시계 아래 소파에, 누군가 다리를 꼬고 앉아 있었다. #id:c1e003
+do ScreenFX.cut_in("char_manager", "harpy_wings", "club")
 join char_manager (harpy_wings) center [animation="fade in up" length="0.7"]
 char_manager (harpy_wings): 어이구, 우리 알바생. 무사히 돌아왔네. #id:c1e004
 등 뒤로 펼쳐진 거대한 검은 날개가 로비의 샹들리에 빛을 통째로 가리고 있었다. #id:c1e005
@@ -407,10 +418,14 @@ do ScreenFX.glitch(0.9, 1.0)
 join char_manager (harpy_wings) center [animation="fade in down" length="0.4"]
 do ScreenFX.shake(20.0, 0.6)
 char_manager (harpy_wings): 꼬맹이! 규칙 하나를 못 지키냐! #id:c1e015
+leave char_manager [animation="fade out" length="0.3"]
+[background arg="res://assets/cg/cg_02.webp" fade="0.6"]
+do GameState.unlock_cg("cg_02")
 거대한 날개가 몸을 통째로 감쌌다. 바람 소리, 깃털 냄새, 그리고 아주 따뜻한 무언가. #id:c1e016
 do ScreenFX.flash(Color({fx.dawn}), 0.8, 1.2)
 [background arg="res://assets/bg/bg_lobby_reality.webp" fade="1.0"]
 do GameState.leave_wonderland()
+join char_manager (worried) center [animation="fade in" length="0.5"]
 char_manager (worried): …다친 데는. 없지? 됐어. 그럼 됐다. #id:c1e017
 char_manager (sigh): 첫날부터 이러면 내 깃털이 남아나질 않겠어, 우리 알바생. #id:c1e018
 jump teaser

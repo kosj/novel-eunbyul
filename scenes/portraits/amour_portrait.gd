@@ -110,6 +110,43 @@ func _set_mirror(is_mirrored: bool) -> void:
 			s.flip_h = is_mirrored
 
 
+## Camera push-in: scale the rig about the face so it fills more of the frame.
+## amount 1.0 = normal framing.
+var _closeup_tween: Tween
+func set_closeup(amount: float, time := 0.45) -> void:
+	if _rig == null or _base == null or _base.texture == null:
+		return
+	if _closeup_tween:
+		_closeup_tween.kill()
+	_closeup_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_closeup_tween.tween_property(self, "closeup_amount", amount, time)
+
+
+## Zoom factor about the face (rig-local pivot), plus a small drop so the eyes
+## settle on the upper third instead of staying at the same height.
+var closeup_amount := 1.0:
+	set(k):
+		closeup_amount = k
+		if _rig == null or _base == null or _base.texture == null:
+			return
+		var r := _base.transform * _base.get_rect()
+		var face := Vector2(r.position.x + r.size.x * 0.5, r.position.y + r.size.y * 0.2)
+		_closeup_offset = face * (1.0 - k) + Vector2(0.0, r.size.y * 0.1 * (k - 1.0))
+		_apply_rig_scale()
+		_rig.position = _closeup_offset
+var _closeup_offset := Vector2.ZERO
+## Speaker highlight scale (1.0 or DIM_SCALE); combined with the close-up.
+var _dim_scale := 1.0:
+	set(v):
+		_dim_scale = v
+		_apply_rig_scale()
+
+
+func _apply_rig_scale() -> void:
+	if _rig:
+		_rig.scale = Vector2.ONE * closeup_amount * _dim_scale
+
+
 ## Short body-language move. Also callable from timelines through
 ## `do Portraits.react("char_rabbit", "hop")` style helpers.
 func play_reaction(kind: String) -> void:
@@ -117,24 +154,24 @@ func play_reaction(kind: String) -> void:
 		return
 	if _move_tween:
 		_move_tween.kill()
-	_rig.position = Vector2.ZERO
+	_rig.position = _closeup_offset
 	_rig.rotation = 0.0
 	_move_tween = create_tween()
 	match kind:
 		"hop":
-			_move_tween.tween_property(_rig, "position:y", -26.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-			_move_tween.tween_property(_rig, "position:y", 0.0, 0.22).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+			_move_tween.tween_property(_rig, "position:y", _closeup_offset.y + -26.0, 0.12).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+			_move_tween.tween_property(_rig, "position:y", _closeup_offset.y + 0.0, 0.22).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 		"shake":
 			for i in 6:
-				_move_tween.tween_property(_rig, "position:x", (12.0 if i % 2 == 0 else -12.0) * (1.0 - i / 6.0), 0.04)
-			_move_tween.tween_property(_rig, "position:x", 0.0, 0.05)
+				_move_tween.tween_property(_rig, "position:x", _closeup_offset.x + (12.0 if i % 2 == 0 else -12.0) * (1.0 - i / 6.0), 0.04)
+			_move_tween.tween_property(_rig, "position:x", _closeup_offset.x + 0.0, 0.05)
 		"drop":
-			_move_tween.tween_property(_rig, "position:y", 14.0, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			_move_tween.tween_property(_rig, "position:y", 0.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_move_tween.tween_property(_rig, "position:y", _closeup_offset.y + 14.0, 0.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			_move_tween.tween_property(_rig, "position:y", _closeup_offset.y + 0.0, 0.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		"lean":
-			_move_tween.tween_property(_rig, "position:x", 22.0, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			_move_tween.tween_property(_rig, "position:x", _closeup_offset.x + 22.0, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 			_move_tween.parallel().tween_property(_rig, "rotation", deg_to_rad(1.2), 0.25)
-			_move_tween.tween_property(_rig, "position:x", 0.0, 0.5).set_trans(Tween.TRANS_SINE)
+			_move_tween.tween_property(_rig, "position:x", _closeup_offset.x + 0.0, 0.5).set_trans(Tween.TRANS_SINE)
 			_move_tween.parallel().tween_property(_rig, "rotation", 0.0, 0.5)
 		"flash":
 			var fx := get_node_or_null(^"/root/ScreenFX")
@@ -143,8 +180,8 @@ func play_reaction(kind: String) -> void:
 				fx.flash(Color(0.75, 0.05, 0.15), 0.3, 0.45)
 			_move_tween.tween_property(_rig, "modulate", Color(1.6, 0.55, 0.6), 0.05)
 			_move_tween.tween_property(_rig, "modulate", Color.WHITE if state_highlighted else DIM_COLOR, 0.45)
-			_move_tween.parallel().tween_property(_rig, "scale", Vector2.ONE * 1.02, 0.05)
-			_move_tween.tween_property(_rig, "scale", Vector2.ONE, 0.3)
+			_move_tween.parallel().tween_property(_rig, "scale", Vector2.ONE * 1.02 * closeup_amount * _dim_scale, 0.05)
+			_move_tween.tween_property(_rig, "scale", Vector2.ONE * closeup_amount * _dim_scale, 0.3)
 
 
 func _process(delta: float) -> void:
@@ -188,7 +225,7 @@ func _tween_dim(color: Color, scale_to: Vector2) -> void:
 		_dim_tween.kill()
 	_dim_tween = create_tween().set_parallel(true)
 	_dim_tween.tween_property(_rig, "modulate", color, 0.18)
-	_dim_tween.tween_property(_rig, "scale", scale_to, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_dim_tween.tween_property(self, "_dim_scale", scale_to.x, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
 func _on_text_started(info: Dictionary) -> void:

@@ -102,7 +102,8 @@ func _hover(b: Button, to: float) -> void:
 func _on_frame_pressed(b: Button) -> void:
 	var id: String = b.get_meta(&"id")
 	if id in _unlocked:
-		return  # viewer arrives with the first CGs
+		_view_cg(id)
+		return
 	var t := create_tween()
 	for k in [1.0, -0.8, 0.55, -0.3, 0.0]:
 		t.tween_method(func(v: float) -> void:
@@ -173,3 +174,38 @@ func _pip(ci: CanvasItem, c: Vector2, s: float, suit: String, col: Color) -> voi
 			ci.draw_circle(c + Vector2(0, -s * 0.42), s * 0.42, col)
 			ci.draw_circle(c + Vector2(-s * 0.45, s * 0.12), s * 0.42, col)
 			ci.draw_circle(c + Vector2(s * 0.45, s * 0.12), s * 0.42, col)
+
+
+
+## Full-screen viewer for an unlocked CG: fades in over the gallery, any click,
+## key or Esc closes it.
+func _view_cg(id: String) -> void:
+	var path := "res://assets/cg/%s.webp" % id
+	if not ResourceLoader.exists(path):
+		return
+	var shade := ColorRect.new()
+	shade.color = Color(0, 0, 0, 0.0)
+	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_STOP
+	var img := TextureRect.new()
+	img.texture = load(path)
+	img.set_anchors_preset(Control.PRESET_FULL_RECT)
+	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	img.modulate.a = 0.0
+	img.pivot_offset = get_viewport_rect().size / 2.0
+	img.scale = Vector2.ONE * 1.04
+	shade.add_child(img)
+	add_child(shade)
+	var t := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(shade, "color:a", 1.0, 0.3)
+	t.tween_property(img, "modulate:a", 1.0, 0.45)
+	t.tween_property(img, "scale", Vector2.ONE, 0.8)
+	shade.gui_input.connect(func(e: InputEvent) -> void:
+		if (e is InputEventMouseButton and e.pressed) or (e is InputEventKey and e.pressed):
+			shade.accept_event()
+			var out := create_tween()
+			out.tween_property(shade, "modulate:a", 0.0, 0.25)
+			out.tween_callback(shade.queue_free))
+	shade.grab_focus()
