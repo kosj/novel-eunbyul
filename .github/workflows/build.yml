@@ -12,6 +12,10 @@ env:
 jobs:
   smoke-test:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: true
+      matrix:
+        locale: [ko, en, ja]
     steps:
       - uses: actions/checkout@v4
       - name: Install Godot ${{ env.GODOT_VERSION }}
@@ -27,16 +31,15 @@ jobs:
           grep -q "\[test\] input_advance OK" t1.log
           timeout 120 godot --headless --path . res://scenes/tests/save_roundtrip.tscn | tee t2.log
           grep -q "\[test\] save_roundtrip OK" t2.log
-      - name: Play the prologue in every language and branch
+      - name: Play prologue + chapter 1 (${{ matrix.locale }}, both branches)
         run: |
           set -e
-          for L in ko en ja; do
-            for C in 0 1; do
-              echo "::group::locale=$L choice=$C"
-              timeout 600 godot --headless --path . -- --autoplay --locale=$L --choice=$C | tee run.log
-              grep -q "\[autoplay\] END" run.log
-              echo "::endgroup::"
-            done
+          for C in 0 1; do
+            echo "::group::locale=${{ matrix.locale }} choice=$C"
+            timeout 600 godot --headless --path . -- --autoplay --locale=${{ matrix.locale }} --choice=$C | tee run.log
+            grep -q "\[autoplay\] END" run.log
+            ! grep -q "SCRIPT ERROR" run.log
+            echo "::endgroup::"
           done
 
   web:
@@ -57,16 +60,25 @@ jobs:
           unzip -q godot.zip && sudo mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" /usr/local/bin/godot
           curl -sSL -o tpl.tpz "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
           mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
-          unzip -q tpl.tpz -d tpl && mv tpl/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+          # only the Web templates are needed (the archive is ~1.3 GB)
+          unzip -q tpl.tpz 'templates/web_nothreads_*' 'templates/version.txt' -d tpl
+          mv tpl/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
       - name: Subset fonts for the Web build
         run: |
           pip install --quiet fonttools
           python3 tools/subset_fonts.py --in-place
       - name: Export Web build
         run: |
-          godot --headless --path . --import
+          # the editor occasionally aborts during a cold headless import on the
+          # runner; a second import/export pass on the warm cache succeeds
+          godot --headless --path . --import || godot --headless --path . --import
           mkdir -p build/web
-          godot --headless --path . --export-release "Web" build/web/index.html
+          for attempt in 1 2 3; do
+            godot --headless --path . --export-release "Web" build/web/index.html && [ -s build/web/index.pck ] && break
+            echo "export attempt $attempt failed, retrying"
+          done
+          [ -s build/web/index.pck ]
+          ls -la build/web
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web
