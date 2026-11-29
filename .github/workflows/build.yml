@@ -63,22 +63,10 @@ jobs:
           # only the Web templates are needed (the archive is ~1.3 GB)
           unzip -q tpl.tpz 'templates/web_nothreads_*' 'templates/version.txt' -d tpl
           mv tpl/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
-      - name: Subset fonts for the Web build
+      - name: Build Web (boot pack + streamed content pack)
         run: |
           pip install --quiet fonttools
-          python3 tools/subset_fonts.py --in-place
-      - name: Export Web build
-        run: |
-          # the editor occasionally aborts during a cold headless import on the
-          # runner; a second import/export pass on the warm cache succeeds
-          godot --headless --path . --import || godot --headless --path . --import
-          mkdir -p build/web
-          for attempt in 1 2 3; do
-            godot --headless --path . --export-release "Web" build/web/index.html && [ -s build/web/index.pck ] && break
-            echo "export attempt $attempt failed, retrying"
-          done
-          [ -s build/web/index.pck ]
-          ls -la build/web
+          GODOT=godot tools/build_web.sh build/web
       - uses: actions/upload-pages-artifact@v3
         with:
           path: build/web

@@ -43,7 +43,8 @@ func _ready() -> void:
 	var name: String = cfg.get_value("content", "file", "content.pck")
 	_bytes = int(cfg.get_value("content", "bytes", 0))
 	_file = "user://" + name            # versioned name → stale caches are never reused
-	if FileAccess.file_exists(_file) and _load_pack():
+	# a cached copy from an earlier visit (same build) mounts without downloading
+	if FileAccess.file_exists(_file) and FileAccess.open(_file, FileAccess.READ).get_length() == _bytes and _load_pack():
 		return
 	_start_download(name)
 
@@ -69,7 +70,8 @@ func _start_download(name: String) -> void:
 			base = href
 	_url = base + name
 	_http = HTTPRequest.new()
-	_http.download_file = _file + ".part"
+	# (download_file is not supported by the Web HTTP client: keep the body in
+	# memory and write it to user:// ourselves)
 	_http.download_chunk_size = 256 * 1024
 	_http.use_threads = false
 	add_child(_http)
@@ -94,17 +96,26 @@ func _process(_delta: float) -> void:
 			_veil_bar.size.x = 420.0 * _ratio
 
 
-func _on_done(result: int, code: int, _headers: PackedStringArray, _body: PackedByteArray) -> void:
+func _on_done(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
 	if result != HTTPRequest.RESULT_SUCCESS or code >= 400:
 		_fail("download failed (%d / HTTP %d) %s" % [result, code, _url])
 		return
-	DirAccess.rename_absolute(_file + ".part", _file)
+	if _bytes > 0 and body.size() != _bytes:
+		_fail("incomplete download (%d of %d bytes)" % [body.size(), _bytes])
+		return
+	var f := FileAccess.open(_file, FileAccess.WRITE)
+	if f == null:
+		_fail("cannot write " + _file)
+		return
+	f.store_buffer(body)
+	f.close()
 	_load_pack()
 
 
 func _load_pack() -> bool:
 	if not ProjectSettings.load_resource_pack(_file, true):
-		DirAccess.remove_absolute(_file)
+		push_error("ContentPack: mount failed, size %d" % (FileAccess.open(_file, FileAccess.READ).get_length() if FileAccess.file_exists(_file) else -1))
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(_file))
 		_fail("could not mount " + _file)
 		return false
 	_set_ready()

@@ -46,6 +46,10 @@ def prepare() -> None:
     m = re.search(r'(\[preset\.0\]\n(?:.*\n)*?exclude_filter=")([^"]*)(")', text)
     extra = ", ".join(files)
     text = text[:m.start(2)] + (m.group(2) + ", " if m.group(2) else "") + extra + text[m.end(2):]
+    # the manifest is a plain .cfg (not a resource): ship it in the boot pack explicitly
+    text = re.sub(r'(\[preset\.0\]\n(?:.*\n)*?include_filter=")([^"]*)(")',
+                  lambda mm: mm.group(1) + ((mm.group(2) + ", ") if mm.group(2) else "") + "content_manifest.cfg" + mm.group(3),
+                  text, count=1)
     # 2) a resources-only preset for the content pack (same Web options)
     n = max(int(i) for i in re.findall(r"\[preset\.(\d+)\]", text)) + 1
     opts = re.search(r"\[preset\.0\.options\]\n((?:.*\n)*?)(?=\[preset\.|\Z)", text).group(1)
