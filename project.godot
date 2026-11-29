@@ -29,6 +29,7 @@ Locale="*res://autoload/locale.gd"
 ScreenFX="*res://autoload/screen_fx.gd"
 Settings="*res://autoload/settings.gd"
 Menus="*res://autoload/menus.gd"
+LogBook="*res://autoload/log_book.gd"
 
 [dialogic]
 
