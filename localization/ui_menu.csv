@@ -1,2 +1,49 @@
 keys,ko,en,ja
 ui/menu/_owner,타이틀·설정,Title & settings,タイトル・設定
+ui/menu/title_line1,심야 호텔 아무르의,Hotel Amour's Midnight,深夜ホテル・アムールの
+ui/menu/title_line2,원더랜드,Wonderland,ワンダーランド
+ui/menu/tagline,"자정부터 새벽 여섯 시까지, 이 호텔은 다른 얼굴을 한다.","From midnight until six, this hotel wears another face.",零時から六時まで、このホテルは別の顔を見せる。
+ui/menu/new_game,새 근무 시작,Begin the Night Shift,夜勤をはじめる
+ui/menu/continue,이어하기,Continue,つづきから
+ui/menu/load,숙박부,Guest Ledger,宿帳
+ui/menu/settings,프런트 데스크,Front Desk,フロントデスク
+ui/menu/gallery,갤러리,Gallery,ギャラリー
+ui/menu/quit,퇴근,Clock Out,退勤する
+ui/menu/language,언어,Language,言語
+ui/menu/qm_auto,자동,Auto,オート
+ui/menu/qm_skip,스킵,Skip,スキップ
+ui/menu/qm_log,기록,Log,ログ
+ui/menu/qm_save,저장,Save,セーブ
+ui/menu/qm_load,불러오기,Load,ロード
+ui/menu/qm_settings,설정,Settings,設定
+ui/menu/fd_title,프런트 데스크,Front Desk,フロントデスク
+ui/menu/fd_sub,근무 환경을 조정합니다,Adjust the conditions of your shift,勤務環境を整えます
+ui/menu/fd_tab_text,텍스트,Text,テキスト
+ui/menu/fd_tab_sound,사운드,Sound,サウンド
+ui/menu/fd_tab_screen,화면,Display,画面
+ui/menu/fd_tab_lang,언어,Language,言語
+ui/menu/fd_text_speed,글자 속도,Text Speed,文字の速さ
+ui/menu/fd_auto_delay,자동 진행 대기,Auto-Advance Wait,オートの待ち時間
+ui/menu/fd_skip_unread,읽지 않은 문장도 스킵,Skip Unread Text,未読文もスキップ
+ui/menu/fd_preview,미리보기,Preview,プレビュー
+ui/menu/fd_preview_line,"자정의 종이 울리면, 이 호텔은 다른 얼굴을 드러낸다. 여섯 시 전까지 로비로 돌아올 것.","When the midnight bell tolls, this hotel shows another face. Be back in the lobby before six.",真夜中の鐘が鳴れば、このホテルは別の顔を見せる。六時までにロビーへ戻ること。
+ui/menu/fd_master,전체 음량,Master Volume,マスター音量
+ui/menu/fd_bgm,배경 음악,Music,BGM
+ui/menu/fd_sfx,효과음,Sound Effects,効果音
+ui/menu/fd_voice,음성,Voice,ボイス
+ui/menu/fd_fullscreen,전체 화면,Fullscreen,フルスクリーン
+ui/menu/fd_effects,화면 연출 강도,Screen Effects,画面演出の強さ
+ui/menu/fd_effects_hint,흔들림·글리치·섬광의 세기,"Strength of shakes, glitches and flashes",揺れ・グリッチ・閃光の強さ
+ui/menu/fd_language,표시 언어,Display Language,表示言語
+ui/menu/fd_language_hint,대사와 메뉴가 바로 바뀝니다,Dialogue and menus switch immediately,台詞とメニューがすぐに切り替わります
+ui/menu/fd_reset,기본값으로,Restore Defaults,初期設定に戻す
+ui/menu/close,닫기,Close,閉じる
+ui/menu/close_hint,Esc · 우클릭으로 닫기,Esc or right-click to close,Esc・右クリックで閉じる
+ui/menu/on,켜짐,On,オン
+ui/menu/off,꺼짐,Off,オフ
+ui/menu/instant,즉시,Instant,瞬間
+ui/menu/seconds,%.1f초,%.1f s,%.1f秒
+ui/menu/gal_title,갤러리,Gallery,ギャラリー
+ui/menu/gal_sub,한밤의 기억이 걸린 회랑,A corridor hung with midnight memories,真夜中の記憶が飾られた回廊
+ui/menu/gal_locked,아직 열리지 않은 방입니다,This room is still locked,まだ開かない部屋です
+ui/menu/gal_unknown,???,???,？？？

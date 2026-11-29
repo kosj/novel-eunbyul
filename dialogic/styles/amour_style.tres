@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="5_input"]
 [ext_resource type="PackedScene" path="res://scenes/ui/textbox/amour_textbox_layer.tscn" id="6_textbox"]
 [ext_resource type="PackedScene" path="res://scenes/ui/choices/amour_choice_layer.tscn" id="7_choices"]
-[ext_resource type="PackedScene" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="8_history"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quick_menu/quick_menu_layer.tscn" id="8_quick"]
 
 [sub_resource type="Resource" id="L_base"]
 script = ExtResource("2_layer")
@@ -38,9 +38,9 @@ script = ExtResource("2_layer")
 scene = ExtResource("7_choices")
 overrides = {}
 
-[sub_resource type="Resource" id="L_history"]
+[sub_resource type="Resource" id="L_quick"]
 script = ExtResource("2_layer")
-scene = ExtResource("8_history")
+scene = ExtResource("8_quick")
 overrides = {}
 
 [resource]
@@ -54,7 +54,7 @@ layer_info = {
 "12": SubResource("L_input"),
 "13": SubResource("L_textbox"),
 "14": SubResource("L_choices"),
-"15": SubResource("L_history")
+"15": SubResource("L_quick")
 }
 base_overrides = {}
 layers = Array[ExtResource("2_layer")]([])

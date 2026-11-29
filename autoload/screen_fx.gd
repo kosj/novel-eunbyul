@@ -48,14 +48,18 @@ func _ready() -> void:
 #region public API
 
 func flash(color := Color.WHITE, peak := 0.6, duration := 0.4) -> void:
+	peak *= _strength()
+	if peak <= 0.0:
+		return
 	_flash.color = Color(color, peak)
 	var t := create_tween()
 	t.tween_property(_flash, "color:a", 0.0, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func shake(strength := 14.0, duration := 0.4) -> void:
+	strength *= _strength()
 	var layout := _layout()
-	if layout == null:
+	if layout == null or strength <= 0.0:
 		return
 	var t := create_tween()
 	var steps := int(duration / 0.035)
@@ -66,7 +70,7 @@ func shake(strength := 14.0, duration := 0.4) -> void:
 
 
 func glitch(amount := 0.6, duration := 0.5) -> void:
-	_glitch = amount
+	_glitch = amount * _strength()
 	var t := create_tween()
 	t.tween_property(self, "_glitch", 0.0, duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
 
@@ -118,6 +122,13 @@ func show_hud(on := true) -> void:
 	t.tween_property(_clock, "position:y", 34.0 if on else -40.0, 0.7).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 
 #endregion
+
+
+## Player's "screen effects" preference (front desk), 0..1. Transitions such
+## as the midnight wipe are not scaled; shakes, flashes and glitches are.
+func _strength() -> float:
+	var settings := get_node_or_null(^"/root/Settings")
+	return clampf(float(settings.get(&"screen_effects")), 0.0, 1.0) if settings else 1.0
 
 
 func _process(delta: float) -> void:
