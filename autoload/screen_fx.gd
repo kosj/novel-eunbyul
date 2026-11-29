@@ -43,6 +43,7 @@ func _ready() -> void:
 	_build_post()
 	_build_hud()
 	_build_overlay()
+	_setup_scene_changes()
 	var gs := get_node_or_null(^"/root/GameState")
 	if gs:
 		gs.minute_changed.connect(_on_minute_changed)
@@ -100,6 +101,32 @@ func glitch(amount := 0.6, duration := 0.5) -> void:
 	_glitch = amount * _strength()
 	var t := create_tween()
 	t.tween_property(self, "_glitch", 0.0, duration).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+
+
+## Location changes in dialogue: every faded [background] uses the drift +
+## ink-dissolve transition, and a longer change clears the textbox so the new
+## place is seen on its own before anyone speaks (timelines add wait="true").
+const SCENE_CHANGE_TRANSITION := "res://scenes/fx/scene_change_transition.gd"
+const SCENE_CHANGE_HIDES_TEXTBOX := 0.6   # seconds of fade at which the textbox steps aside
+
+
+func _setup_scene_changes() -> void:
+	var bgs := Dialogic.Backgrounds
+	bgs.default_transition = SCENE_CHANGE_TRANSITION
+	bgs.background_changed.connect(_on_background_changed)
+
+
+func _on_background_changed(info: Dictionary) -> void:
+	if info.get("same_scene", false) or float(info.get("fade_time", 0.0)) < SCENE_CHANGE_HIDES_TEXTBOX:
+		return
+	if Dialogic.current_timeline != null and Dialogic.has_subsystem("Text"):
+		Dialogic.Text.hide_textbox()
+		# the box re-opens with the next line: don't let the old line flash in it
+		await get_tree().create_timer(0.35).timeout
+		# (the subsystem skips hidden boxes, so clear the text nodes directly)
+		for node in Dialogic.Text.get_textboxes():
+			node.text = ""
+		Dialogic.Text.update_name_label(null)
 
 
 ## Full-screen character cut-in for emotional peaks (awaited).

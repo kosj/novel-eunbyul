@@ -1,5 +1,5 @@
 do GameState.reset_night()
-[background arg="res://assets/bg/bg_lobby_reality.webp" fade="1.2"]
+[background arg="res://assets/bg/bg_lobby_reality.webp" fade="1.2" wait="true"]
 [wait time="0.6"]
 join char_manager (lazy) center [animation="fade in up" length="0.6"]
 char_manager (lazy): 어이쿠, 오늘도 시간 약속 하나는 칼같네, 우리 성실한 알바생. #id:pro001
