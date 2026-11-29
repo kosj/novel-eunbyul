@@ -85,6 +85,10 @@ func _apply(key: StringName) -> void:
 			Dialogic.Settings.set(&"text_speed", 0.0 if speed >= 2.99 else 1.0 / maxf(speed, 0.05))
 		&"auto_delay":
 			Dialogic.Inputs.auto_advance.fixed_delay = float(v)
+		&"skip_unread":
+			# "skip unread" off = auto-skip stops at text not seen before
+			Dialogic.History.visited_event_history_enabled = true
+			Dialogic.Inputs.auto_skip.disable_on_unread_text = not bool(v)
 		&"fullscreen":
 			if DisplayServer.get_name() != "headless":
 				DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if v else DisplayServer.WINDOW_MODE_WINDOWED)

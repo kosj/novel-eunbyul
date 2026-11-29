@@ -1,16 +1,21 @@
 extends Node
-## Entry scene. Picks the language, then starts the first timeline.
+## Entry scene. Picks the language, then shows the title screen — or, for
+## tests and previews, jumps straight into a timeline.
 ##
 ## Command-line options (after `--`):
-##   --locale=ko|en|ja   force a language
-##   --timeline=NAME     start another timeline (default: prologue)
-##   --label=NAME        start at a label inside the timeline
+##   --locale=ko|en|ja   force a language (not saved)
+##   --timeline=NAME     start a timeline directly, skipping the title (default: prologue)
+##   --label=NAME        start at a label inside the timeline (skips the title)
 ##   --autoplay          auto-advance text and pick the first choice (CI smoke test)
 ##   --choice=N          with --autoplay, pick choice N (0-based) instead
 ##   --demo              like --autoplay but at human reading pace (preview videos)
+##   --menu=title|settings|gallery   open the title (and that menu) for previews
+##
+## Locale priority: --locale > saved Settings locale > OS language.
 
 const SUPPORTED_LOCALES := ["ko", "en", "ja"]
 const DEFAULT_TIMELINE := "prologue"
+const TITLE_SCENE := "res://scenes/title/title_screen.tscn"
 
 var _autoplay := false
 var _demo := false
@@ -40,7 +45,21 @@ func _ready() -> void:
 		Dialogic.timeline_ended.connect(_on_timeline_ended)
 		Dialogic.Text.text_started.connect(_log_text)
 
-	Dialogic.start(args.get("timeline", DEFAULT_TIMELINE), args.get("label", ""))
+	var direct := args.has("timeline") or args.has("label") or _autoplay
+	if direct and not args.has("menu"):
+		Dialogic.start(String(args.get("timeline", DEFAULT_TIMELINE)), String(args.get("label", "")))
+		return
+	_show_title(String(args.get("menu", "title")))
+
+
+func _show_title(menu: String) -> void:
+	var title: Node = (load(TITLE_SCENE) as PackedScene).instantiate()
+	add_child(title)
+	if menu in ["settings", "gallery", "load", "save", "backlog"]:
+		title.call(&"skip_intro")
+		await get_tree().process_frame
+		await get_tree().process_frame
+		Menus.open(StringName(menu))
 
 
 ## Register every character/timeline by file name. Dialogic normally keeps this
@@ -56,8 +75,10 @@ func _register_dialogic_resources() -> void:
 		DialogicResourceUtil.set_directory(pair[0], found)
 
 
-func _set_locale(forced: String) -> void:
-	var locale := forced
+func _set_locale(forced: Variant) -> void:
+	var locale := String(forced) if forced is String else ""
+	if locale.is_empty():
+		locale = String(Settings.get_value(&"locale"))
 	if locale.is_empty():
 		locale = OS.get_locale_language()
 	Locale.set_locale(locale)
