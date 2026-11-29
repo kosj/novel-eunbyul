@@ -130,6 +130,10 @@ static func delete_slot(slot: String) -> Error:
 ## black for the switch so the old scene never pops; `from_black` starts that
 ## veil already opaque (the caller faded out itself).
 static func load_slot(slot: String, fade := true, from_black := false) -> Error:
+	var tree := Engine.get_main_loop() as SceneTree
+	var cp: Node = tree.root.get_node_or_null(^"/root/ContentPack") if tree else null
+	if cp:
+		await cp.wait_ready()
 	var d := _dialogic()
 	if d == null or not has_slot(slot):
 		return ERR_FILE_NOT_FOUND

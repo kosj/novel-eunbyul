@@ -639,6 +639,8 @@ func _start_new_game() -> void:
 	out.tween_property(_black, "color:a", 1.0, 1.1).set_delay(0.3).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	await out.finished
 	await get_tree().create_timer(0.25).timeout
+	if has_node(^"/root/ContentPack"):
+		await ContentPack.wait_ready()
 	Dialogic.start(FIRST_TIMELINE)
 
 

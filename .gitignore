@@ -10,3 +10,4 @@ Thumbs.db
 .vscode/
 # Python
 __pycache__/
+content_manifest.cfg

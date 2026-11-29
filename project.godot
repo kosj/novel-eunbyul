@@ -30,6 +30,7 @@ ScreenFX="*res://autoload/screen_fx.gd"
 Settings="*res://autoload/settings.gd"
 Menus="*res://autoload/menus.gd"
 LogBook="*res://autoload/log_book.gd"
+ContentPack="*res://autoload/content_pack.gd"
 
 [dialogic]
 
@@ -102,6 +103,13 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
 
+[importer_defaults]
+
+texture={
+"compress/lossy_quality": 0.85,
+"compress/mode": 1
+}
+
 [internationalization]
 
 locale/translations=PackedStringArray("res://localization/dialogue.ko.translation", "res://localization/dialogue.en.translation", "res://localization/dialogue.ja.translation", "res://localization/ui.ko.translation", "res://localization/ui.en.translation", "res://localization/ui.ja.translation", "res://localization/ui_menu.ko.translation", "res://localization/ui_menu.en.translation", "res://localization/ui_menu.ja.translation", "res://localization/ui_ledger.ko.translation", "res://localization/ui_ledger.en.translation", "res://localization/ui_ledger.ja.translation")
@@ -111,10 +119,3 @@ locale/translations=PackedStringArray("res://localization/dialogue.ko.translatio
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=true
-
-[importer_defaults]
-
-texture={
-"compress/lossy_quality": 0.85,
-"compress/mode": 1
-}
