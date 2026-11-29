@@ -51,6 +51,10 @@ jobs:
           curl -sSL -o tpl.tpz "https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
           mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
           unzip -q tpl.tpz -d tpl && mv tpl/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable/"
+      - name: Subset fonts for the Web build
+        run: |
+          pip install --quiet fonttools
+          python3 tools/subset_fonts.py --in-place
       - name: Export Web build
         run: |
           godot --headless --path . --import
