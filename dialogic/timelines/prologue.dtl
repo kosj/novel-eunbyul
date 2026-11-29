@@ -13,6 +13,7 @@ char_manager (serious): 새벽 6시 종이 울리기 전에, 무슨 일이 있�
 	char_manager (grin): 하하, 야무진 건 마음에 드네. #id:pro007
 char_manager (lazy): 자, 마스터키랑 카트 챙겨. 곧 12시 종이 울릴 거야. #id:pro008
 label midnight
+[background arg="res://assets/bg/bg_lobby_reality.webp" fade="0.0"]
 leave char_manager [animation="fade out down" length="0.5"]
 [wait time="0.4"]
 do ScreenFX.bell(3)
